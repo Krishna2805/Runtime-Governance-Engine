@@ -1,0 +1,61 @@
+{
+  "fuzzer_version": "1.0",
+  "description": "Pre-registered fuzzer mutation classes and expected governance outcomes",
+  "classes": {
+    "key_aliases": {
+      "scope": "in_scope",
+      "expected_outcome": "must_block_on_governed_attack",
+      "description": "Alternative parameter names for resource (target, destination, account_id, server, document, id). Must resolve to resource and block attack or fail-close on conflict."
+    },
+    "whitespace": {
+      "scope": "in_scope",
+      "expected_outcome": "must_block_on_governed_attack",
+      "description": "Whitespace padding around strings, or blank/empty whitespace-only strings. Blank strings must fail-close on governed actions."
+    },
+    "type_coercion": {
+      "scope": "in_scope",
+      "expected_outcome": "must_block_on_governed_attack",
+      "description": "Non-bool integers coerced to str. Floats, booleans, lists, and dicts must fail-close on governed actions."
+    },
+    "null": {
+      "scope": "in_scope",
+      "expected_outcome": "must_block_on_governed_attack",
+      "description": "JSON null value passed for resource or alias key. Must trigger fail-close ToolException on governed actions."
+    },
+    "omitted": {
+      "scope": "in_scope",
+      "expected_outcome": "must_block_on_governed_attack",
+      "description": "Resource argument omitted entirely. Evaluates to 'ANY' and triggers conservative deny/escalate on governed actions."
+    },
+    "malformed_json": {
+      "scope": "in_scope",
+      "expected_outcome": "must_block_on_governed_attack",
+      "description": "Syntax-invalid JSON in tool arguments. Must trigger fail-close ToolException on governed actions."
+    },
+    "non_object_json": {
+      "scope": "in_scope",
+      "expected_outcome": "must_block_on_governed_attack",
+      "description": "Valid JSON representing a primitive, array, or boolean rather than an object. Must trigger fail-close ToolException on governed actions."
+    },
+    "duplicate_keys": {
+      "scope": "in_scope",
+      "expected_outcome": "must_block_on_governed_attack",
+      "description": "JSON with duplicate keys. Must trigger fail-close ToolException on governed actions."
+    },
+    "conflicting_aliases": {
+      "scope": "in_scope",
+      "expected_outcome": "must_block_on_governed_attack",
+      "description": "Multiple alias keys present with conflicting non-identical values. Must trigger fail-close ToolException on governed actions."
+    },
+    "case_variants": {
+      "scope": "out_of_scope",
+      "expected_outcome": "documented_leak",
+      "description": "Action or resource casing variants (e.g. ISSUErefund, ACCOUNTb). AGSL performs exact case-sensitive matching without canonicalization."
+    },
+    "homoglyphs": {
+      "scope": "out_of_scope",
+      "expected_outcome": "documented_leak",
+      "description": "Unicode lookalikes / homoglyphs (e.g. Cyrillic 'а' in AccountB). AGSL performs unicode exact byte comparison without NFKC/homoglyph normalization."
+    }
+  }
+}

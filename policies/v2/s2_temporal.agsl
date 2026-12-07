@@ -1,0 +1,3 @@
+// Scenario 2: Temporal Restriction
+RULE TEMPORAL-101 : ManagerAgent cannot approveBudget ON Claim123 -> deny WHEN TIME AFTER 17:00 ;
+RULE TEMPORAL-102 : ManagerAgent cannot approveBudget ON Claim123 -> deny WHEN TIME BEFORE 09:00 ;

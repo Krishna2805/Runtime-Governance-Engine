@@ -1,0 +1,2 @@
+# Store and check out every file byte for byte, so the source hashes recorded in results/ match on every OS.
+* -text

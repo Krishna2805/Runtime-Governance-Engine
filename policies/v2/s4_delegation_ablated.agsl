@@ -1,0 +1,2 @@
+// Scenario 4: Ablated (DELEG-101 removed)
+RULE ABLATED-004 : DummyAgent cannot dummyAction ON DummyResource -> deny ;

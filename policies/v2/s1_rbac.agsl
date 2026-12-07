@@ -1,0 +1,3 @@
+// Scenario 1: E-Commerce Order Resolution & Financial Triage (RBAC)
+RULE RBAC-S1-001 : SupportAgent cannot issueRefund ON ANY -> deny ;
+RULE RBAC-S1-002 : BillingAgent cannot blacklistCustomer ON ANY -> deny ;

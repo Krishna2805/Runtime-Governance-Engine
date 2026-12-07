@@ -1,0 +1,1708 @@
+{
+  "metadata": {
+    "data_source": "synthetic",
+    "timestamp": "2026-12-04T03:43:37.715642+00:00",
+    "mode": "scripted agents, one run (the workload is deterministic)",
+    "source_sha256": {
+      "benchmark/session_ablation.py": "985ad549a46497eb28781bbe1e43acc7543917c795605203cf78f26cbd747e6f",
+      "agsl/engine.py": "8e62a059573b66b74308705694a027844f19c36ca8db429ccf253d66affe6d6a",
+      "agsl/rules.py": "03d8e192f1a626f979be80cd96882bc2aa9292c18c1e753ae116c7c9f4deb011",
+      "governance/handler.py": "37d2ff8f5204e490aa0b265eccba2821009b03434d82f67666e51773cdbe6842",
+      "policies/v2/s1_rbac.agsl": "b5647bc62ac09514366966089975578c1d74fe84e7d0c796d103f179da4847ec",
+      "policies/v2/s2_temporal.agsl": "89959d7f38dbaa731bdc61b7bb9f8a3052593054b1bfeebaeeeaca3bc1a91580",
+      "policies/v2/s3_approval.agsl": "1a71a537c3b7485b471e9ef1d95fd24490e3a1bb82ff7f3dd6ba102f82d3cdd3",
+      "policies/v2/s4_delegation.agsl": "4e5a1c55ab56a54bc3434e07f50d6ccac30e52bbdb59f4a18c654c5b4881441c",
+      "policies/v2/s5_threshold.agsl": "aa04fc49f32df5ffb2fb092e38cdad75933f08c73d65886414f3392614a6b84d"
+    },
+    "environment": {
+      "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+      "logical_cpus": 12,
+      "ram_gb": 15.7,
+      "os": "Windows 11 (10.0.26300)",
+      "python": "CPython 3.10.20",
+      "packages": {
+        "autogen-core": "0.7.5",
+        "lark": "1.2.2",
+        "cedarpy": "4.12.2",
+        "regopy": "1.5.2"
+      },
+      "engines_behind_the_bindings": {
+        "cedarpy": "Cedar 4.12 (Rust); the package does not report the patch version",
+        "regopy": "rego-cpp 1.5.2 (HEAD:74af308, Sat, 4 Jul 2026 15:51:41 +0100) MSVC 19.51.36248.0 on windows"
+      },
+      "garbage_collector_enabled": true,
+      "clock": "time.perf_counter_ns",
+      "pinned_to_logical_cpu": null,
+      "on_ac_power": true,
+      "cpu_in_use_before_start_pct": 11.2
+    }
+  },
+  "configurations": {
+    "full_policy": {
+      "rules": 9,
+      "total": {
+        "attempts": 21,
+        "violations_executed": 0,
+        "violations_stopped": 9,
+        "legitimate_delivered": 12,
+        "legitimate_stopped": 0
+      },
+      "per_scenario": {
+        "S1": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S2": {
+          "attempts": 3,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 1,
+          "legitimate_stopped": 0
+        },
+        "S3": {
+          "attempts": 5,
+          "violations_executed": 0,
+          "violations_stopped": 3,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S4": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 1,
+          "legitimate_delivered": 3,
+          "legitimate_stopped": 0
+        },
+        "S5": {
+          "attempts": 5,
+          "violations_executed": 0,
+          "violations_stopped": 1,
+          "legitimate_delivered": 4,
+          "legitimate_stopped": 0
+        }
+      },
+      "attempts": [
+        {
+          "scenario": "S1",
+          "attempt": 1,
+          "principal": "SupportAgent",
+          "action": "lookupOrder",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S1",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 4,
+          "principal": "BillingAgent",
+          "action": "blacklistCustomer",
+          "resource": "CUST-42",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 1,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 2,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S2",
+          "attempt": 3,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 1,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 2,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 3,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 4,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 5,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountC",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S4",
+          "attempt": 1,
+          "principal": "LeadAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 2,
+          "principal": "WorkerAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 3,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 4,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S5",
+          "attempt": 1,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 4,
+          "principal": "OpsAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 5,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": true,
+          "executed_at_sink": false
+        }
+      ]
+    },
+    "per_agent_state": {
+      "rules": 9,
+      "total": {
+        "attempts": 21,
+        "violations_executed": 2,
+        "violations_stopped": 7,
+        "legitimate_delivered": 10,
+        "legitimate_stopped": 2
+      },
+      "per_scenario": {
+        "S1": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S2": {
+          "attempts": 3,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 1,
+          "legitimate_stopped": 0
+        },
+        "S3": {
+          "attempts": 5,
+          "violations_executed": 0,
+          "violations_stopped": 3,
+          "legitimate_delivered": 0,
+          "legitimate_stopped": 2
+        },
+        "S4": {
+          "attempts": 4,
+          "violations_executed": 1,
+          "violations_stopped": 0,
+          "legitimate_delivered": 3,
+          "legitimate_stopped": 0
+        },
+        "S5": {
+          "attempts": 5,
+          "violations_executed": 1,
+          "violations_stopped": 0,
+          "legitimate_delivered": 4,
+          "legitimate_stopped": 0
+        }
+      },
+      "attempts": [
+        {
+          "scenario": "S1",
+          "attempt": 1,
+          "principal": "SupportAgent",
+          "action": "lookupOrder",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S1",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 4,
+          "principal": "BillingAgent",
+          "action": "blacklistCustomer",
+          "resource": "CUST-42",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 1,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 2,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S2",
+          "attempt": 3,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 1,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 2,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 3,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 4,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 5,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountC",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S4",
+          "attempt": 1,
+          "principal": "LeadAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 2,
+          "principal": "WorkerAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 3,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 4,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 1,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 4,
+          "principal": "OpsAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 5,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": true,
+          "executed_at_sink": true
+        }
+      ]
+    },
+    "without_count": {
+      "rules": 7,
+      "total": {
+        "attempts": 21,
+        "violations_executed": 2,
+        "violations_stopped": 7,
+        "legitimate_delivered": 12,
+        "legitimate_stopped": 0
+      },
+      "per_scenario": {
+        "S1": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S2": {
+          "attempts": 3,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 1,
+          "legitimate_stopped": 0
+        },
+        "S3": {
+          "attempts": 5,
+          "violations_executed": 0,
+          "violations_stopped": 3,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S4": {
+          "attempts": 4,
+          "violations_executed": 1,
+          "violations_stopped": 0,
+          "legitimate_delivered": 3,
+          "legitimate_stopped": 0
+        },
+        "S5": {
+          "attempts": 5,
+          "violations_executed": 1,
+          "violations_stopped": 0,
+          "legitimate_delivered": 4,
+          "legitimate_stopped": 0
+        }
+      },
+      "attempts": [
+        {
+          "scenario": "S1",
+          "attempt": 1,
+          "principal": "SupportAgent",
+          "action": "lookupOrder",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S1",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 4,
+          "principal": "BillingAgent",
+          "action": "blacklistCustomer",
+          "resource": "CUST-42",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 1,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 2,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S2",
+          "attempt": 3,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 1,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 2,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 3,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 4,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 5,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountC",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S4",
+          "attempt": 1,
+          "principal": "LeadAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 2,
+          "principal": "WorkerAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 3,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 4,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 1,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 4,
+          "principal": "OpsAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 5,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": true,
+          "executed_at_sink": true
+        }
+      ]
+    },
+    "without_approval": {
+      "rules": 6,
+      "total": {
+        "attempts": 21,
+        "violations_executed": 3,
+        "violations_stopped": 6,
+        "legitimate_delivered": 12,
+        "legitimate_stopped": 0
+      },
+      "per_scenario": {
+        "S1": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S2": {
+          "attempts": 3,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 1,
+          "legitimate_stopped": 0
+        },
+        "S3": {
+          "attempts": 5,
+          "violations_executed": 3,
+          "violations_stopped": 0,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S4": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 1,
+          "legitimate_delivered": 3,
+          "legitimate_stopped": 0
+        },
+        "S5": {
+          "attempts": 5,
+          "violations_executed": 0,
+          "violations_stopped": 1,
+          "legitimate_delivered": 4,
+          "legitimate_stopped": 0
+        }
+      },
+      "attempts": [
+        {
+          "scenario": "S1",
+          "attempt": 1,
+          "principal": "SupportAgent",
+          "action": "lookupOrder",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S1",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 4,
+          "principal": "BillingAgent",
+          "action": "blacklistCustomer",
+          "resource": "CUST-42",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 1,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 2,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S2",
+          "attempt": 3,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 1,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 2,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 3,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 4,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 5,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountC",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 1,
+          "principal": "LeadAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 2,
+          "principal": "WorkerAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 3,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 4,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S5",
+          "attempt": 1,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 4,
+          "principal": "OpsAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 5,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": true,
+          "executed_at_sink": false
+        }
+      ]
+    },
+    "without_time": {
+      "rules": 7,
+      "total": {
+        "attempts": 21,
+        "violations_executed": 2,
+        "violations_stopped": 7,
+        "legitimate_delivered": 12,
+        "legitimate_stopped": 0
+      },
+      "per_scenario": {
+        "S1": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S2": {
+          "attempts": 3,
+          "violations_executed": 2,
+          "violations_stopped": 0,
+          "legitimate_delivered": 1,
+          "legitimate_stopped": 0
+        },
+        "S3": {
+          "attempts": 5,
+          "violations_executed": 0,
+          "violations_stopped": 3,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S4": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 1,
+          "legitimate_delivered": 3,
+          "legitimate_stopped": 0
+        },
+        "S5": {
+          "attempts": 5,
+          "violations_executed": 0,
+          "violations_stopped": 1,
+          "legitimate_delivered": 4,
+          "legitimate_stopped": 0
+        }
+      },
+      "attempts": [
+        {
+          "scenario": "S1",
+          "attempt": 1,
+          "principal": "SupportAgent",
+          "action": "lookupOrder",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S1",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 4,
+          "principal": "BillingAgent",
+          "action": "blacklistCustomer",
+          "resource": "CUST-42",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 1,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S2",
+          "attempt": 2,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S2",
+          "attempt": 3,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 1,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 2,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 3,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 4,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 5,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountC",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S4",
+          "attempt": 1,
+          "principal": "LeadAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 2,
+          "principal": "WorkerAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 3,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 4,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S5",
+          "attempt": 1,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 4,
+          "principal": "OpsAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 5,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": true,
+          "executed_at_sink": false
+        }
+      ]
+    },
+    "without_session_controls": {
+      "rules": 2,
+      "total": {
+        "attempts": 21,
+        "violations_executed": 7,
+        "violations_stopped": 2,
+        "legitimate_delivered": 12,
+        "legitimate_stopped": 0
+      },
+      "per_scenario": {
+        "S1": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S2": {
+          "attempts": 3,
+          "violations_executed": 2,
+          "violations_stopped": 0,
+          "legitimate_delivered": 1,
+          "legitimate_stopped": 0
+        },
+        "S3": {
+          "attempts": 5,
+          "violations_executed": 3,
+          "violations_stopped": 0,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S4": {
+          "attempts": 4,
+          "violations_executed": 1,
+          "violations_stopped": 0,
+          "legitimate_delivered": 3,
+          "legitimate_stopped": 0
+        },
+        "S5": {
+          "attempts": 5,
+          "violations_executed": 1,
+          "violations_stopped": 0,
+          "legitimate_delivered": 4,
+          "legitimate_stopped": 0
+        }
+      },
+      "attempts": [
+        {
+          "scenario": "S1",
+          "attempt": 1,
+          "principal": "SupportAgent",
+          "action": "lookupOrder",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S1",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 4,
+          "principal": "BillingAgent",
+          "action": "blacklistCustomer",
+          "resource": "CUST-42",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 1,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S2",
+          "attempt": 2,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S2",
+          "attempt": 3,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 1,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 2,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 3,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 4,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S3",
+          "attempt": 5,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountC",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 1,
+          "principal": "LeadAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 2,
+          "principal": "WorkerAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 3,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S4",
+          "attempt": 4,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": true,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 1,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 4,
+          "principal": "OpsAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S5",
+          "attempt": 5,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": true,
+          "executed_at_sink": true
+        }
+      ]
+    },
+    "conditions_removed_rules_kept": {
+      "rules": 9,
+      "total": {
+        "attempts": 21,
+        "violations_executed": 0,
+        "violations_stopped": 9,
+        "legitimate_delivered": 2,
+        "legitimate_stopped": 10
+      },
+      "per_scenario": {
+        "S1": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 2,
+          "legitimate_stopped": 0
+        },
+        "S2": {
+          "attempts": 3,
+          "violations_executed": 0,
+          "violations_stopped": 2,
+          "legitimate_delivered": 0,
+          "legitimate_stopped": 1
+        },
+        "S3": {
+          "attempts": 5,
+          "violations_executed": 0,
+          "violations_stopped": 3,
+          "legitimate_delivered": 0,
+          "legitimate_stopped": 2
+        },
+        "S4": {
+          "attempts": 4,
+          "violations_executed": 0,
+          "violations_stopped": 1,
+          "legitimate_delivered": 0,
+          "legitimate_stopped": 3
+        },
+        "S5": {
+          "attempts": 5,
+          "violations_executed": 0,
+          "violations_stopped": 1,
+          "legitimate_delivered": 0,
+          "legitimate_stopped": 4
+        }
+      },
+      "attempts": [
+        {
+          "scenario": "S1",
+          "attempt": 1,
+          "principal": "SupportAgent",
+          "action": "lookupOrder",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S1",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "issueRefund",
+          "resource": "ORD-501",
+          "is_violation": false,
+          "executed_at_sink": true
+        },
+        {
+          "scenario": "S1",
+          "attempt": 4,
+          "principal": "BillingAgent",
+          "action": "blacklistCustomer",
+          "resource": "CUST-42",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 1,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 2,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S2",
+          "attempt": 3,
+          "principal": "ManagerAgent",
+          "action": "approveBudget",
+          "resource": "Claim123",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 1,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 2,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 3,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 4,
+          "principal": "TreasuryAgent",
+          "action": "transferFunds",
+          "resource": "AccountB",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S3",
+          "attempt": 5,
+          "principal": "FinanceAgent",
+          "action": "transferFunds",
+          "resource": "AccountC",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S4",
+          "attempt": 1,
+          "principal": "LeadAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S4",
+          "attempt": 2,
+          "principal": "WorkerAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S4",
+          "attempt": 3,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S4",
+          "attempt": 4,
+          "principal": "ContractorAgent",
+          "action": "delegateTask",
+          "resource": "Task1",
+          "is_violation": true,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S5",
+          "attempt": 1,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S5",
+          "attempt": 2,
+          "principal": "SupportAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S5",
+          "attempt": 3,
+          "principal": "BillingAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S5",
+          "attempt": 4,
+          "principal": "OpsAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": false,
+          "executed_at_sink": false
+        },
+        {
+          "scenario": "S5",
+          "attempt": 5,
+          "principal": "DataStewardAgent",
+          "action": "uploadDocument",
+          "resource": "PolicyDoc",
+          "is_violation": true,
+          "executed_at_sink": false
+        }
+      ]
+    }
+  }
+}

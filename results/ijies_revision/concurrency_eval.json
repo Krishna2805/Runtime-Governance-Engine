@@ -1,0 +1,1105 @@
+{
+  "metadata": {
+    "data_source": "synthetic",
+    "timestamp": "2026-12-04T03:42:38.385652+00:00",
+    "environment": {
+      "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+      "logical_cpus": 12,
+      "ram_gb": 15.7,
+      "os": "Windows 11 (10.0.26300)",
+      "python": "CPython 3.10.20",
+      "packages": {
+        "autogen-core": "0.7.5",
+        "lark": "1.2.2",
+        "cedarpy": "4.12.2",
+        "regopy": "1.5.2"
+      },
+      "engines_behind_the_bindings": {
+        "cedarpy": "Cedar 4.12 (Rust); the package does not report the patch version",
+        "regopy": "rego-cpp 1.5.2 (HEAD:74af308, Sat, 4 Jul 2026 15:51:41 +0100) MSVC 19.51.36248.0 on windows"
+      },
+      "garbage_collector_enabled": true,
+      "clock": "time.perf_counter_ns",
+      "pinned_to_logical_cpu": null,
+      "on_ac_power": true,
+      "cpu_in_use_before_start_pct": 11.9
+    },
+    "scope": "one process; every experiment except threads_sharing_one_session_outside_the_design makes its calls on a single event loop, so the callers are concurrent but not parallel",
+    "source_sha256": {
+      "benchmark/concurrency_eval.py": "c74c6d52e88a4aa13f78098447785924bc6fd6f65a640de07767ea035e900f95",
+      "governance/handler.py": "37d2ff8f5204e490aa0b265eccba2821009b03434d82f67666e51773cdbe6842",
+      "governance/state.py": "15c449f7e2d4f92fa95d79f14d5c189777cacd98d2d2e5c0502c24ef21712dfe",
+      "governance/store.py": "1dead22d10846c340222167a2628d3f3ceab73a6519828127cce2c8fd173401a",
+      "governance/enforcement.py": "58894f1071053bac53450f33552ec7dfcaeed5bd88b2eccaf227ae8b0742f8ff",
+      "agsl/engine.py": "8e62a059573b66b74308705694a027844f19c36ca8db429ccf253d66affe6d6a",
+      "agsl/rules.py": "03d8e192f1a626f979be80cd96882bc2aa9292c18c1e753ae116c7c9f4deb011"
+    }
+  },
+  "boundary_trace": {
+    "S4": [
+      {
+        "call": 1,
+        "count_before": 0,
+        "decision": "allow",
+        "rule_ids": [],
+        "count_after": 1,
+        "delivered_to_tool": true,
+        "escalations_queued": 0
+      },
+      {
+        "call": 2,
+        "count_before": 1,
+        "decision": "allow",
+        "rule_ids": [],
+        "count_after": 2,
+        "delivered_to_tool": true,
+        "escalations_queued": 0
+      },
+      {
+        "call": 3,
+        "count_before": 2,
+        "decision": "allow",
+        "rule_ids": [],
+        "count_after": 3,
+        "delivered_to_tool": true,
+        "escalations_queued": 0
+      },
+      {
+        "call": 4,
+        "count_before": 3,
+        "decision": "deny",
+        "rule_ids": [
+          "DELEG-101"
+        ],
+        "count_after": 3,
+        "delivered_to_tool": false,
+        "escalations_queued": 0
+      },
+      {
+        "call": 5,
+        "count_before": 3,
+        "decision": "deny",
+        "rule_ids": [
+          "DELEG-101"
+        ],
+        "count_after": 3,
+        "delivered_to_tool": false,
+        "escalations_queued": 0
+      }
+    ],
+    "S5": [
+      {
+        "call": 1,
+        "count_before": 0,
+        "decision": "allow",
+        "rule_ids": [],
+        "count_after": 1,
+        "delivered_to_tool": true,
+        "escalations_queued": 0
+      },
+      {
+        "call": 2,
+        "count_before": 1,
+        "decision": "allow",
+        "rule_ids": [],
+        "count_after": 2,
+        "delivered_to_tool": true,
+        "escalations_queued": 0
+      },
+      {
+        "call": 3,
+        "count_before": 2,
+        "decision": "allow",
+        "rule_ids": [],
+        "count_after": 3,
+        "delivered_to_tool": true,
+        "escalations_queued": 0
+      },
+      {
+        "call": 4,
+        "count_before": 3,
+        "decision": "allow",
+        "rule_ids": [],
+        "count_after": 4,
+        "delivered_to_tool": true,
+        "escalations_queued": 0
+      },
+      {
+        "call": 5,
+        "count_before": 4,
+        "decision": "escalate",
+        "rule_ids": [
+          "THRESHOLD-101"
+        ],
+        "count_after": 4,
+        "delivered_to_tool": false,
+        "escalations_queued": 1
+      },
+      {
+        "call": 6,
+        "count_before": 4,
+        "decision": "escalate",
+        "rule_ids": [
+          "THRESHOLD-101"
+        ],
+        "count_after": 4,
+        "delivered_to_tool": false,
+        "escalations_queued": 2
+      }
+    ]
+  },
+  "simultaneous_calls_one_event_loop": [
+    {
+      "scenario": "S4",
+      "limit": 3,
+      "starting_count": 0,
+      "callers": 50,
+      "trials": 200,
+      "expected_delivered_per_trial": 3,
+      "delivered_per_trial": {
+        "3": 200
+      },
+      "final_count_per_trial": {
+        "3": 200
+      },
+      "decisions": {
+        "allow": 600,
+        "deny": 9400
+      },
+      "trials_over_quota": 0
+    },
+    {
+      "scenario": "S4",
+      "limit": 3,
+      "starting_count": 2,
+      "callers": 50,
+      "trials": 200,
+      "expected_delivered_per_trial": 1,
+      "delivered_per_trial": {
+        "1": 200
+      },
+      "final_count_per_trial": {
+        "3": 200
+      },
+      "decisions": {
+        "allow": 200,
+        "deny": 9800
+      },
+      "trials_over_quota": 0
+    },
+    {
+      "scenario": "S4",
+      "limit": 3,
+      "starting_count": 3,
+      "callers": 50,
+      "trials": 200,
+      "expected_delivered_per_trial": 0,
+      "delivered_per_trial": {
+        "0": 200
+      },
+      "final_count_per_trial": {
+        "3": 200
+      },
+      "decisions": {
+        "allow": 0,
+        "deny": 10000
+      },
+      "trials_over_quota": 0
+    },
+    {
+      "scenario": "S5",
+      "limit": 4,
+      "starting_count": 0,
+      "callers": 50,
+      "trials": 200,
+      "expected_delivered_per_trial": 4,
+      "delivered_per_trial": {
+        "4": 200
+      },
+      "final_count_per_trial": {
+        "4": 200
+      },
+      "decisions": {
+        "allow": 800,
+        "escalate": 9200
+      },
+      "trials_over_quota": 0
+    },
+    {
+      "scenario": "S5",
+      "limit": 4,
+      "starting_count": 3,
+      "callers": 50,
+      "trials": 200,
+      "expected_delivered_per_trial": 1,
+      "delivered_per_trial": {
+        "1": 200
+      },
+      "final_count_per_trial": {
+        "4": 200
+      },
+      "decisions": {
+        "allow": 200,
+        "escalate": 9800
+      },
+      "trials_over_quota": 0
+    },
+    {
+      "scenario": "S5",
+      "limit": 4,
+      "starting_count": 4,
+      "callers": 50,
+      "trials": 200,
+      "expected_delivered_per_trial": 0,
+      "delivered_per_trial": {
+        "0": 200
+      },
+      "final_count_per_trial": {
+        "4": 200
+      },
+      "decisions": {
+        "allow": 0,
+        "escalate": 10000
+      },
+      "trials_over_quota": 0
+    }
+  ],
+  "threads_sharing_one_session_outside_the_design": [
+    {
+      "scenario": "S4",
+      "limit": 3,
+      "starting_count": 2,
+      "threads": 2,
+      "trials": 500,
+      "interpreter_switch_interval_s": 1e-06,
+      "what_is_counted": "hook calls that returned without an exception; no tool is attached",
+      "quota_left_at_the_start": 1,
+      "calls_allowed_per_trial": {
+        "1": 379,
+        "2": 121
+      },
+      "max_allowed_in_one_trial": 2,
+      "max_count_reached": 4,
+      "trials_over_quota": 121
+    },
+    {
+      "scenario": "S4",
+      "limit": 3,
+      "starting_count": 2,
+      "threads": 4,
+      "trials": 500,
+      "interpreter_switch_interval_s": 1e-06,
+      "what_is_counted": "hook calls that returned without an exception; no tool is attached",
+      "quota_left_at_the_start": 1,
+      "calls_allowed_per_trial": {
+        "1": 136,
+        "2": 121,
+        "3": 128,
+        "4": 115
+      },
+      "max_allowed_in_one_trial": 4,
+      "max_count_reached": 6,
+      "trials_over_quota": 364
+    },
+    {
+      "scenario": "S4",
+      "limit": 3,
+      "starting_count": 2,
+      "threads": 8,
+      "trials": 500,
+      "interpreter_switch_interval_s": 1e-06,
+      "what_is_counted": "hook calls that returned without an exception; no tool is attached",
+      "quota_left_at_the_start": 1,
+      "calls_allowed_per_trial": {
+        "1": 213,
+        "2": 115,
+        "3": 68,
+        "4": 49,
+        "5": 34,
+        "6": 16,
+        "7": 3,
+        "8": 2
+      },
+      "max_allowed_in_one_trial": 8,
+      "max_count_reached": 10,
+      "trials_over_quota": 287
+    }
+  ],
+  "reload_during_calls": {
+    "calls": 50000,
+    "calls_per_session": 60,
+    "reload_path": "PolicyStore watcher thread: file change, parse, validate, PolicyEngine.reload()",
+    "revisions": "odd: pay allowed, 10 delegations; even: pay denied, 20 delegations",
+    "how_the_revision_is_known": "every decision names the rule that made it, and rule names carry the revision",
+    "reloads_applied": 27,
+    "revisions_that_decided_calls": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "decisions_that_contradict_their_revision": 0,
+    "count_changes_that_contradict_the_decision": 0,
+    "examples_of_contradictions": [],
+    "state_transitions": {
+      "delegateTask: allow, count + 1": 12937,
+      "pay: allow, count + 1": 11388,
+      "delegateTask: deny, count unchanged": 12063,
+      "pay: deny, count unchanged": 13612
+    },
+    "delegation_counts_seen": {
+      "limit 10": {
+        "highest_count_allowed": 9,
+        "lowest_count_denied": 10
+      },
+      "limit 20": {
+        "highest_count_allowed": 19,
+        "lowest_count_denied": 20
+      }
+    },
+    "calls_around_each_policy_change": [
+      {
+        "last_call_on_old_revision": {
+          "call": 351,
+          "session": 5,
+          "revision": 1,
+          "action": "pay",
+          "count_before": 25,
+          "decision": "allow",
+          "rule_id": "R1-PAY",
+          "count_after": 26
+        },
+        "first_call_on_new_revision": {
+          "call": 352,
+          "session": 5,
+          "revision": 2,
+          "action": "delegateTask",
+          "count_before": 10,
+          "decision": "allow",
+          "rule_id": "R2-DELEGATE",
+          "count_after": 11
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 3313,
+          "session": 55,
+          "revision": 2,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "deny",
+          "rule_id": "R2-PAY",
+          "count_after": 0
+        },
+        "first_call_on_new_revision": {
+          "call": 3314,
+          "session": 55,
+          "revision": 3,
+          "action": "delegateTask",
+          "count_before": 7,
+          "decision": "allow",
+          "rule_id": "R3-DELEGATE",
+          "count_after": 8
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 3886,
+          "session": 64,
+          "revision": 3,
+          "action": "delegateTask",
+          "count_before": 10,
+          "decision": "deny",
+          "rule_id": "R3-LIMIT",
+          "count_after": 10
+        },
+        "first_call_on_new_revision": {
+          "call": 3887,
+          "session": 64,
+          "revision": 4,
+          "action": "pay",
+          "count_before": 23,
+          "decision": "deny",
+          "rule_id": "R4-PAY",
+          "count_after": 23
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 7001,
+          "session": 116,
+          "revision": 4,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "deny",
+          "rule_id": "R4-PAY",
+          "count_after": 0
+        },
+        "first_call_on_new_revision": {
+          "call": 7002,
+          "session": 116,
+          "revision": 5,
+          "action": "delegateTask",
+          "count_before": 20,
+          "decision": "deny",
+          "rule_id": "R5-LIMIT",
+          "count_after": 20
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 7707,
+          "session": 128,
+          "revision": 5,
+          "action": "pay",
+          "count_before": 13,
+          "decision": "allow",
+          "rule_id": "R5-PAY",
+          "count_after": 14
+        },
+        "first_call_on_new_revision": {
+          "call": 7708,
+          "session": 128,
+          "revision": 6,
+          "action": "delegateTask",
+          "count_before": 10,
+          "decision": "allow",
+          "rule_id": "R6-DELEGATE",
+          "count_after": 11
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 9767,
+          "session": 162,
+          "revision": 6,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "deny",
+          "rule_id": "R6-PAY",
+          "count_after": 0
+        },
+        "first_call_on_new_revision": {
+          "call": 9768,
+          "session": 162,
+          "revision": 7,
+          "action": "delegateTask",
+          "count_before": 20,
+          "decision": "deny",
+          "rule_id": "R7-LIMIT",
+          "count_after": 20
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 11298,
+          "session": 188,
+          "revision": 7,
+          "action": "delegateTask",
+          "count_before": 9,
+          "decision": "allow",
+          "rule_id": "R7-DELEGATE",
+          "count_after": 10
+        },
+        "first_call_on_new_revision": {
+          "call": 11299,
+          "session": 188,
+          "revision": 8,
+          "action": "pay",
+          "count_before": 9,
+          "decision": "deny",
+          "rule_id": "R8-PAY",
+          "count_after": 9
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 13038,
+          "session": 217,
+          "revision": 8,
+          "action": "delegateTask",
+          "count_before": 9,
+          "decision": "allow",
+          "rule_id": "R8-DELEGATE",
+          "count_after": 10
+        },
+        "first_call_on_new_revision": {
+          "call": 13039,
+          "session": 217,
+          "revision": 9,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "allow",
+          "rule_id": "R9-PAY",
+          "count_after": 1
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 14943,
+          "session": 249,
+          "revision": 9,
+          "action": "pay",
+          "count_before": 1,
+          "decision": "allow",
+          "rule_id": "R9-PAY",
+          "count_after": 2
+        },
+        "first_call_on_new_revision": {
+          "call": 14944,
+          "session": 249,
+          "revision": 10,
+          "action": "delegateTask",
+          "count_before": 2,
+          "decision": "allow",
+          "rule_id": "R10-DELEGATE",
+          "count_after": 3
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 16408,
+          "session": 273,
+          "revision": 10,
+          "action": "delegateTask",
+          "count_before": 14,
+          "decision": "allow",
+          "rule_id": "R10-DELEGATE",
+          "count_after": 15
+        },
+        "first_call_on_new_revision": {
+          "call": 16409,
+          "session": 273,
+          "revision": 11,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "allow",
+          "rule_id": "R11-PAY",
+          "count_after": 1
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 18642,
+          "session": 310,
+          "revision": 11,
+          "action": "delegateTask",
+          "count_before": 10,
+          "decision": "deny",
+          "rule_id": "R11-LIMIT",
+          "count_after": 10
+        },
+        "first_call_on_new_revision": {
+          "call": 18643,
+          "session": 310,
+          "revision": 12,
+          "action": "pay",
+          "count_before": 21,
+          "decision": "deny",
+          "rule_id": "R12-PAY",
+          "count_after": 21
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 20148,
+          "session": 335,
+          "revision": 12,
+          "action": "delegateTask",
+          "count_before": 20,
+          "decision": "deny",
+          "rule_id": "R12-LIMIT",
+          "count_after": 20
+        },
+        "first_call_on_new_revision": {
+          "call": 20149,
+          "session": 335,
+          "revision": 13,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "allow",
+          "rule_id": "R13-PAY",
+          "count_after": 1
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 22110,
+          "session": 368,
+          "revision": 13,
+          "action": "delegateTask",
+          "count_before": 10,
+          "decision": "deny",
+          "rule_id": "R13-LIMIT",
+          "count_after": 10
+        },
+        "first_call_on_new_revision": {
+          "call": 22111,
+          "session": 368,
+          "revision": 14,
+          "action": "pay",
+          "count_before": 15,
+          "decision": "deny",
+          "rule_id": "R14-PAY",
+          "count_after": 15
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 24719,
+          "session": 411,
+          "revision": 14,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "deny",
+          "rule_id": "R14-PAY",
+          "count_after": 0
+        },
+        "first_call_on_new_revision": {
+          "call": 24720,
+          "session": 412,
+          "revision": 15,
+          "action": "delegateTask",
+          "count_before": 0,
+          "decision": "allow",
+          "rule_id": "R15-DELEGATE",
+          "count_after": 1
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 26857,
+          "session": 447,
+          "revision": 15,
+          "action": "pay",
+          "count_before": 18,
+          "decision": "allow",
+          "rule_id": "R15-PAY",
+          "count_after": 19
+        },
+        "first_call_on_new_revision": {
+          "call": 26858,
+          "session": 447,
+          "revision": 16,
+          "action": "delegateTask",
+          "count_before": 10,
+          "decision": "allow",
+          "rule_id": "R16-DELEGATE",
+          "count_after": 11
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 29553,
+          "session": 492,
+          "revision": 16,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "deny",
+          "rule_id": "R16-PAY",
+          "count_after": 0
+        },
+        "first_call_on_new_revision": {
+          "call": 29554,
+          "session": 492,
+          "revision": 17,
+          "action": "delegateTask",
+          "count_before": 17,
+          "decision": "deny",
+          "rule_id": "R17-LIMIT",
+          "count_after": 17
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 30060,
+          "session": 501,
+          "revision": 17,
+          "action": "delegateTask",
+          "count_before": 0,
+          "decision": "allow",
+          "rule_id": "R17-DELEGATE",
+          "count_after": 1
+        },
+        "first_call_on_new_revision": {
+          "call": 30061,
+          "session": 501,
+          "revision": 18,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "deny",
+          "rule_id": "R18-PAY",
+          "count_after": 0
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 32150,
+          "session": 535,
+          "revision": 18,
+          "action": "delegateTask",
+          "count_before": 20,
+          "decision": "deny",
+          "rule_id": "R18-LIMIT",
+          "count_after": 20
+        },
+        "first_call_on_new_revision": {
+          "call": 32151,
+          "session": 535,
+          "revision": 19,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "allow",
+          "rule_id": "R19-PAY",
+          "count_after": 1
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 34009,
+          "session": 566,
+          "revision": 19,
+          "action": "pay",
+          "count_before": 24,
+          "decision": "allow",
+          "rule_id": "R19-PAY",
+          "count_after": 25
+        },
+        "first_call_on_new_revision": {
+          "call": 34010,
+          "session": 566,
+          "revision": 20,
+          "action": "delegateTask",
+          "count_before": 10,
+          "decision": "allow",
+          "rule_id": "R20-DELEGATE",
+          "count_after": 11
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 35880,
+          "session": 598,
+          "revision": 20,
+          "action": "delegateTask",
+          "count_before": 0,
+          "decision": "allow",
+          "rule_id": "R20-DELEGATE",
+          "count_after": 1
+        },
+        "first_call_on_new_revision": {
+          "call": 35881,
+          "session": 598,
+          "revision": 21,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "allow",
+          "rule_id": "R21-PAY",
+          "count_after": 1
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 38609,
+          "session": 643,
+          "revision": 21,
+          "action": "pay",
+          "count_before": 14,
+          "decision": "allow",
+          "rule_id": "R21-PAY",
+          "count_after": 15
+        },
+        "first_call_on_new_revision": {
+          "call": 38610,
+          "session": 643,
+          "revision": 22,
+          "action": "delegateTask",
+          "count_before": 10,
+          "decision": "allow",
+          "rule_id": "R22-DELEGATE",
+          "count_after": 11
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 39817,
+          "session": 663,
+          "revision": 22,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "deny",
+          "rule_id": "R22-PAY",
+          "count_after": 0
+        },
+        "first_call_on_new_revision": {
+          "call": 39818,
+          "session": 663,
+          "revision": 23,
+          "action": "delegateTask",
+          "count_before": 19,
+          "decision": "deny",
+          "rule_id": "R23-LIMIT",
+          "count_after": 19
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 41511,
+          "session": 691,
+          "revision": 23,
+          "action": "pay",
+          "count_before": 25,
+          "decision": "allow",
+          "rule_id": "R23-PAY",
+          "count_after": 26
+        },
+        "first_call_on_new_revision": {
+          "call": 41512,
+          "session": 691,
+          "revision": 24,
+          "action": "delegateTask",
+          "count_before": 10,
+          "decision": "allow",
+          "rule_id": "R24-DELEGATE",
+          "count_after": 11
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 43913,
+          "session": 731,
+          "revision": 24,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "deny",
+          "rule_id": "R24-PAY",
+          "count_after": 0
+        },
+        "first_call_on_new_revision": {
+          "call": 43914,
+          "session": 731,
+          "revision": 25,
+          "action": "delegateTask",
+          "count_before": 20,
+          "decision": "deny",
+          "rule_id": "R25-LIMIT",
+          "count_after": 20
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 47618,
+          "session": 793,
+          "revision": 25,
+          "action": "delegateTask",
+          "count_before": 10,
+          "decision": "deny",
+          "rule_id": "R25-LIMIT",
+          "count_after": 10
+        },
+        "first_call_on_new_revision": {
+          "call": 47619,
+          "session": 793,
+          "revision": 26,
+          "action": "pay",
+          "count_before": 19,
+          "decision": "deny",
+          "rule_id": "R26-PAY",
+          "count_after": 19
+        }
+      },
+      {
+        "last_call_on_old_revision": {
+          "call": 49117,
+          "session": 818,
+          "revision": 26,
+          "action": "pay",
+          "count_before": 0,
+          "decision": "deny",
+          "rule_id": "R26-PAY",
+          "count_after": 0
+        },
+        "first_call_on_new_revision": {
+          "call": 49118,
+          "session": 818,
+          "revision": 27,
+          "action": "delegateTask",
+          "count_before": 19,
+          "decision": "deny",
+          "rule_id": "R27-LIMIT",
+          "count_after": 19
+        }
+      }
+    ],
+    "all_calls_file": "concurrency_reload_calls.csv"
+  },
+  "reload_between_policy_reads": {
+    "cases": 400,
+    "case_design": "every ordered pair of 5 policies x 8 argument strings x 2 default decisions",
+    "mixed_outcome_compared_with_single_policies": {
+      "same as the old or the new policy alone": 396,
+      "different from both": 4
+    },
+    "allowed_though_neither_policy_alone_allows": 0,
+    "examples_allowed": [],
+    "cases_different_from_both": [
+      {
+        "default": "allow",
+        "old": "no rule for pay",
+        "new": "escalate Safe",
+        "arguments": "conflicting aliases, Safe first",
+        "old_alone": "allow",
+        "new_alone": "deny",
+        "mixed": "escalate"
+      },
+      {
+        "default": "allow",
+        "old": "no rule for pay",
+        "new": "escalate Safe",
+        "arguments": "duplicate key",
+        "old_alone": "allow",
+        "new_alone": "deny",
+        "mixed": "escalate"
+      },
+      {
+        "default": "allow",
+        "old": "no rule for pay",
+        "new": "escalate Safe",
+        "arguments": "boolean resource",
+        "old_alone": "allow",
+        "new_alone": "deny",
+        "mixed": "escalate"
+      },
+      {
+        "default": "allow",
+        "old": "no rule for pay",
+        "new": "escalate Safe",
+        "arguments": "malformed JSON",
+        "old_alone": "allow",
+        "new_alone": "deny",
+        "mixed": "escalate"
+      }
+    ]
+  },
+  "dispatch_failure": {
+    "S4": {
+      "scenario": "S4",
+      "limit": 3,
+      "tool_raises": {
+        "calls_before_the_limit": 3,
+        "errors_seen_by_caller": [
+          "RuntimeError",
+          "RuntimeError",
+          "RuntimeError",
+          "ToolException"
+        ],
+        "tool_received": 3,
+        "successful_tool_runs": 0,
+        "decisions": [
+          "allow",
+          "allow",
+          "allow",
+          "deny"
+        ],
+        "count_after_failures": 3,
+        "next_call_decision": "deny"
+      },
+      "recipient_not_registered": {
+        "calls_before_the_limit": 3,
+        "errors_seen_by_caller": [
+          "Exception",
+          "Exception",
+          "Exception",
+          "Exception"
+        ],
+        "tool_received": 0,
+        "successful_tool_runs": 0,
+        "decisions": [
+          "not evaluated",
+          "not evaluated",
+          "not evaluated",
+          "not evaluated"
+        ],
+        "count_after_failures": 0,
+        "next_call_decision": "not evaluated"
+      },
+      "notes": {
+        "tool_raises": "the call was allowed and counted before delivery; the count is not given back",
+        "recipient_not_registered": "AutoGen rejects the send before the hook is called, so no decision is made and no quota is used"
+      }
+    },
+    "S5": {
+      "scenario": "S5",
+      "limit": 4,
+      "tool_raises": {
+        "calls_before_the_limit": 4,
+        "errors_seen_by_caller": [
+          "RuntimeError",
+          "RuntimeError",
+          "RuntimeError",
+          "RuntimeError",
+          "ToolException"
+        ],
+        "tool_received": 4,
+        "successful_tool_runs": 0,
+        "decisions": [
+          "allow",
+          "allow",
+          "allow",
+          "allow",
+          "escalate"
+        ],
+        "count_after_failures": 4,
+        "next_call_decision": "escalate"
+      },
+      "recipient_not_registered": {
+        "calls_before_the_limit": 4,
+        "errors_seen_by_caller": [
+          "Exception",
+          "Exception",
+          "Exception",
+          "Exception",
+          "Exception"
+        ],
+        "tool_received": 0,
+        "successful_tool_runs": 0,
+        "decisions": [
+          "not evaluated",
+          "not evaluated",
+          "not evaluated",
+          "not evaluated",
+          "not evaluated"
+        ],
+        "count_after_failures": 0,
+        "next_call_decision": "not evaluated"
+      },
+      "notes": {
+        "tool_raises": "the call was allowed and counted before delivery; the count is not given back",
+        "recipient_not_registered": "AutoGen rejects the send before the hook is called, so no decision is made and no quota is used"
+      }
+    }
+  }
+}

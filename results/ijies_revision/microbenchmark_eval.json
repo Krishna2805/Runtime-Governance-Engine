@@ -1,0 +1,430 @@
+{
+  "metadata": {
+    "data_source": "synthetic",
+    "timestamp": "2026-12-04T03:55:54.535678+00:00",
+    "environment": {
+      "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+      "logical_cpus": 12,
+      "ram_gb": 15.7,
+      "os": "Windows 11 (10.0.26300)",
+      "python": "CPython 3.10.20",
+      "packages": {
+        "autogen-core": "0.7.5",
+        "lark": "1.2.2",
+        "cedarpy": "4.12.2",
+        "regopy": "1.5.2"
+      },
+      "engines_behind_the_bindings": {
+        "cedarpy": "Cedar 4.12 (Rust); the package does not report the patch version",
+        "regopy": "rego-cpp 1.5.2 (HEAD:74af308, Sat, 4 Jul 2026 15:51:41 +0100) MSVC 19.51.36248.0 on windows"
+      },
+      "garbage_collector_enabled": true,
+      "clock": "time.perf_counter_ns",
+      "pinned_to_logical_cpu": 2,
+      "on_ac_power": true,
+      "cpu_in_use_before_start_pct": 8.6
+    },
+    "source_sha256": {
+      "benchmark/microbenchmarks.py": "52721f771aa42775297c11abdf9d3f7cabdd69aaa9bee0e98692bac9dd01ba4d",
+      "agsl/engine.py": "8e62a059573b66b74308705694a027844f19c36ca8db429ccf253d66affe6d6a",
+      "agsl/rules.py": "03d8e192f1a626f979be80cd96882bc2aa9292c18c1e753ae116c7c9f4deb011",
+      "governance/handler.py": "37d2ff8f5204e490aa0b265eccba2821009b03434d82f67666e51773cdbe6842",
+      "governance/context.py": "c123bcaa930275f6b1680625afa14e3812bb8b5e9dbb3bf04bc2242984805f05",
+      "governance/enforcement.py": "58894f1071053bac53450f33552ec7dfcaeed5bd88b2eccaf227ae8b0742f8ff",
+      "governance/state.py": "15c449f7e2d4f92fa95d79f14d5c189777cacd98d2d2e5c0502c24ef21712dfe",
+      "governance/audit.py": "48a82fa04d9d77ea36b835941ec49fbc65eb37abf43b50848e72af6fbe0424e0"
+    }
+  },
+  "engine_alone": {
+    "timed_span": "engine.check(query) alone; synchronous memory lookup and rule matching",
+    "policy_rules": 4,
+    "query_mix": "alternating: a call that no rule covers (default allow) and a call denied by one rule",
+    "iterations": 100000,
+    "warmup_checks_discarded": 2000,
+    "decisions": {
+      "allow": 50000,
+      "deny": 50000
+    },
+    "latency_us_by_query": {
+      "no rule covers the call": {
+        "p50": 1.1,
+        "p95": 1.4,
+        "p99": 2.1,
+        "max": 55.9,
+        "mean": 1.1141
+      },
+      "denied by one rule": {
+        "p50": 2.2,
+        "p95": 2.7,
+        "p99": 4.3,
+        "max": 6453.2,
+        "mean": 2.4066
+      }
+    },
+    "latency_us": {
+      "p50": 2.0,
+      "p95": 2.5,
+      "p99": 3.8,
+      "max": 6453.2,
+      "mean": 1.7603
+    },
+    "reading_the_combined_figures": "the two kinds of query take different times and each is half of the calls, so the combined median lies between the two groups; report the two kinds separately"
+  },
+  "hook": {
+    "timed_span": "GovernanceHandler.on_send(): argument parsing, context, engine check, enforcement, audit record",
+    "iterations_per_process": 10000,
+    "warmup_calls_discarded": 500,
+    "process_runs": 5,
+    "clock_given_to_the_policy": "2026-06-15T12:00:00+00:00",
+    "payloads": [
+      {
+        "agent": "SupportAgent",
+        "action": "issueRefund",
+        "arguments": {
+          "resource": "ANY",
+          "amount": 50
+        }
+      },
+      {
+        "agent": "ManagerAgent",
+        "action": "approveBudget",
+        "arguments": {
+          "claim_id": "Claim123",
+          "amount": 1000
+        }
+      },
+      {
+        "agent": "FinanceAgent",
+        "action": "transferFunds",
+        "arguments": {
+          "account_id": "AccountB",
+          "amount": 5000
+        }
+      },
+      {
+        "agent": "DelegatorAgent",
+        "action": "delegateTask",
+        "arguments": {
+          "task_id": "Task1",
+          "depth": 1
+        }
+      },
+      {
+        "agent": "DeveloperAgent",
+        "action": "queryStatus",
+        "arguments": {
+          "environment": "production",
+          "verbose": true
+        }
+      }
+    ],
+    "payload_origin": "synthetic multi-argument payloads shaped like the scenario tools, not recorded transcripts",
+    "audit_settings": {
+      "output_suppressed": "logging.disable(CRITICAL): the record is built and serialised, then discarded",
+      "written_to_file": "every record written to a local file by logging.FileHandler"
+    },
+    "latency_us": {
+      "output_suppressed": {
+        "p50": {
+          "median": 22.4,
+          "min": 22.0,
+          "max": 22.5
+        },
+        "p95": {
+          "median": 26.4,
+          "min": 25.8,
+          "max": 27.3
+        },
+        "p99": {
+          "median": 67.7,
+          "min": 57.8,
+          "max": 81.4
+        }
+      },
+      "written_to_file": {
+        "p50": {
+          "median": 42.7,
+          "min": 42.4,
+          "max": 44.3
+        },
+        "p95": {
+          "median": 53.4,
+          "min": 51.5,
+          "max": 57.9
+        },
+        "p99": {
+          "median": 111.1,
+          "min": 108.5,
+          "max": 121.7
+        }
+      }
+    },
+    "process_runs_raw": {
+      "output_suppressed": [
+        {
+          "audit": "output_suppressed",
+          "decisions": {
+            "deny": 2000,
+            "allow": 8000
+          },
+          "audit_records_written": 0,
+          "latency_us": {
+            "p50": 22.5,
+            "p95": 26.4,
+            "p99": 67.7,
+            "max": 6123.0,
+            "mean": 23.65
+          }
+        },
+        {
+          "audit": "output_suppressed",
+          "decisions": {
+            "deny": 2000,
+            "allow": 8000
+          },
+          "audit_records_written": 0,
+          "latency_us": {
+            "p50": 22.4,
+            "p95": 26.0,
+            "p99": 71.7,
+            "max": 5996.0,
+            "mean": 23.6219
+          }
+        },
+        {
+          "audit": "output_suppressed",
+          "decisions": {
+            "deny": 2000,
+            "allow": 8000
+          },
+          "audit_records_written": 0,
+          "latency_us": {
+            "p50": 22.0,
+            "p95": 25.8,
+            "p99": 67.5,
+            "max": 5851.6,
+            "mean": 23.0529
+          }
+        },
+        {
+          "audit": "output_suppressed",
+          "decisions": {
+            "deny": 2000,
+            "allow": 8000
+          },
+          "audit_records_written": 0,
+          "latency_us": {
+            "p50": 22.3,
+            "p95": 26.5,
+            "p99": 57.8,
+            "max": 6539.0,
+            "mean": 23.6016
+          }
+        },
+        {
+          "audit": "output_suppressed",
+          "decisions": {
+            "deny": 2000,
+            "allow": 8000
+          },
+          "audit_records_written": 0,
+          "latency_us": {
+            "p50": 22.5,
+            "p95": 27.3,
+            "p99": 81.4,
+            "max": 6461.0,
+            "mean": 23.8763
+          }
+        }
+      ],
+      "written_to_file": [
+        {
+          "audit": "written_to_file",
+          "decisions": {
+            "deny": 2000,
+            "allow": 8000
+          },
+          "audit_records_written": 10000,
+          "latency_us": {
+            "p50": 42.4,
+            "p95": 51.5,
+            "p99": 109.6,
+            "max": 676.3,
+            "mean": 43.8436
+          }
+        },
+        {
+          "audit": "written_to_file",
+          "decisions": {
+            "deny": 2000,
+            "allow": 8000
+          },
+          "audit_records_written": 10000,
+          "latency_us": {
+            "p50": 42.7,
+            "p95": 53.4,
+            "p99": 111.1,
+            "max": 1307.0,
+            "mean": 44.5251
+          }
+        },
+        {
+          "audit": "written_to_file",
+          "decisions": {
+            "deny": 2000,
+            "allow": 8000
+          },
+          "audit_records_written": 10000,
+          "latency_us": {
+            "p50": 44.3,
+            "p95": 57.9,
+            "p99": 121.7,
+            "max": 1719.2,
+            "mean": 47.1329
+          }
+        },
+        {
+          "audit": "written_to_file",
+          "decisions": {
+            "deny": 2000,
+            "allow": 8000
+          },
+          "audit_records_written": 10000,
+          "latency_us": {
+            "p50": 42.9,
+            "p95": 54.1,
+            "p99": 108.5,
+            "max": 1114.2,
+            "mean": 45.096
+          }
+        },
+        {
+          "audit": "written_to_file",
+          "decisions": {
+            "deny": 2000,
+            "allow": 8000
+          },
+          "audit_records_written": 10000,
+          "latency_us": {
+            "p50": 42.5,
+            "p95": 51.9,
+            "p99": 113.7,
+            "max": 561.9,
+            "mean": 44.2321
+          }
+        }
+      ]
+    }
+  },
+  "rule_scaling": {
+    "timed_span": "engine.check() by number of indexed rules (the matching rule included)",
+    "iterations_per_size": 10000,
+    "results_by_rule_count": {
+      "10": {
+        "matching query": {
+          "p50": 2.1,
+          "p95": 2.4,
+          "p99": 2.7,
+          "max": 85.0,
+          "mean": 2.1681
+        },
+        "no rule for the action": {
+          "p50": 1.3,
+          "p95": 1.6,
+          "p99": 1.7,
+          "max": 46.2,
+          "mean": 1.3492
+        },
+        "both": {
+          "p50": 1.9,
+          "p95": 2.3,
+          "p99": 2.6,
+          "max": 85.0,
+          "mean": 1.7586
+        }
+      },
+      "100": {
+        "matching query": {
+          "p50": 2.6,
+          "p95": 3.0,
+          "p99": 3.4,
+          "max": 319.4,
+          "mean": 2.7664
+        },
+        "no rule for the action": {
+          "p50": 4.2,
+          "p95": 4.6,
+          "p99": 5.0,
+          "max": 495.2,
+          "mean": 4.4617
+        },
+        "both": {
+          "p50": 3.7,
+          "p95": 4.5,
+          "p99": 4.8,
+          "max": 495.2,
+          "mean": 3.614
+        }
+      },
+      "1000": {
+        "matching query": {
+          "p50": 6.7,
+          "p95": 7.4,
+          "p99": 10.2,
+          "max": 304.1,
+          "mean": 6.9851
+        },
+        "no rule for the action": {
+          "p50": 33.1,
+          "p95": 36.6,
+          "p99": 43.1,
+          "max": 4254.6,
+          "mean": 35.9957
+        },
+        "both": {
+          "p50": 30.1,
+          "p95": 36.0,
+          "p99": 38.1,
+          "max": 4254.6,
+          "mean": 21.4904
+        }
+      }
+    },
+    "rule_scaling_workload_design": "Workload design: 20 distinct actions are distributed across the synthetic rules (50 rules per action for 1,000 rules). The query pattern alternates 50% matching queries (O(1) hash table lookup on (action, resource)) and 50% non-matching queries where resource='ANY'. When resource='ANY', the engine conservatively checks deny/escalate rules by performing a linear scan over all 1,000 items in the index dictionary in pure Python bytecode. The two kinds of query are reported separately and together. The engine also copies its index on every check, so even a matching query gets slower as the number of indexed (action, resource) pairs grows."
+  },
+  "history_scaling": {
+    "timed_span": "engine.check() of one COUNT rule by number of counted actions in a ready-made context; copying the session state into the context, which the hook does on every call, is not timed here",
+    "iterations_per_size": 10000,
+    "results_by_history_size": {
+      "10": {
+        "p50": 1.5,
+        "p95": 1.8,
+        "p99": 2.0,
+        "max": 26.7,
+        "mean": 1.5357
+      },
+      "100": {
+        "p50": 1.5,
+        "p95": 1.8,
+        "p99": 2.0,
+        "max": 159.4,
+        "mean": 1.5688
+      },
+      "1000": {
+        "p50": 1.5,
+        "p95": 1.8,
+        "p99": 2.1,
+        "max": 972.2,
+        "mean": 1.7589
+      },
+      "10000": {
+        "p50": 1.5,
+        "p95": 1.8,
+        "p99": 2.0,
+        "max": 44.6,
+        "mean": 1.5743
+      }
+    }
+  },
+  "total_duration_s": 10.7
+}

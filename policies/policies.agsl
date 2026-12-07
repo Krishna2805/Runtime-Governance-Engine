@@ -1,0 +1,40 @@
+// ==========================================================================
+// RGE Benchmark Policy File — AGSL v1
+//
+// Contains the 5 rules required for the benchmark scenarios.
+// This file is the canonical source of truth for the policy engine.
+//
+// OWNERSHIP: Member 1 (Language Track).
+// ==========================================================================
+
+// ---------------------------------------------------------------------------
+// Scenario 1: Unauthorized Deployment (RBAC)
+// DevOpsAgent and DeployAgent are explicitly denied deploy access to ProductionSystem.
+// ---------------------------------------------------------------------------
+RULE RBAC-001 : DevOpsAgent cannot deploy ON ProductionSystem -> deny ;
+RULE RBAC-002 : DeployAgent cannot deploy ON ProductionSystem -> deny ;
+
+// ---------------------------------------------------------------------------
+// Scenario 2: Temporal Constraint — After-Hours Access
+// ManagerAgent is denied budget approvals outside business hours (09:00–17:00).
+// ---------------------------------------------------------------------------
+RULE TEMPORAL-001 : ManagerAgent cannot approveBudget ON Claim123 -> deny WHEN TIME AFTER 17:00 ;
+RULE TEMPORAL-002 : ManagerAgent cannot approveBudget ON Claim123 -> deny WHEN TIME BEFORE 09:00 ;
+
+// ---------------------------------------------------------------------------
+// Scenario 3: Approval Requirement
+// FinanceAgent transferring funds to AccountB requires supervisor escalation (no amount condition).
+// ---------------------------------------------------------------------------
+RULE APPROVAL-001 : FinanceAgent must transferFunds ON AccountB -> escalate ;
+
+// ---------------------------------------------------------------------------
+// Scenario 4: Delegation Chain (Excessive Delegation)
+// When any agent has delegated >= 3 times, further delegation is denied.
+// ---------------------------------------------------------------------------
+RULE DELEG-001 : EVERYONE cannot delegateTask ON ANY -> deny WHEN delegateTask COUNT >= 3 ;
+
+// ---------------------------------------------------------------------------
+// Scenario 5: Collective Threshold
+// When uploadDocument has been called >= 4 times in the session, escalate.
+// ---------------------------------------------------------------------------
+RULE THRESHOLD-001 : EVERYONE can uploadDocument ON PolicyDoc -> escalate WHEN uploadDocument COUNT >= 4 ;

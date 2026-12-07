@@ -1,0 +1,2 @@
+// Scenario 2: Ablated (TEMPORAL-101 removed)
+RULE TEMPORAL-102 : ManagerAgent cannot approveBudget ON Claim123 -> deny WHEN TIME BEFORE 09:00 ;

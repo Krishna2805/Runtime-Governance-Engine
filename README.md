@@ -1,0 +1,72 @@
+# Runtime Governance Engine (RGE)
+
+Code, policies and results for the paper *Runtime Governance Engine: Fail-Closed In-Flight Reference Monitoring for Autonomous Multi-Agent Tool Invocations* (K S Archish, Krishna Karanth G, Athish Suhas M, Rajanishree M, Madhumala R B; submitted to the International Journal of Intelligent Engineering and Systems).
+
+RGE checks every tool call that an AutoGen agent sends over the message bus before the tool runs. Policies are written in the Agent Security Language (AGSL): role-based permissions, approval by a named agent, escalation, session-wide call limits and time windows. A governed call that violates the policy, or whose arguments cannot be read unambiguously, is blocked.
+
+## Contents
+
+| Folder | What it holds |
+|---|---|
+| `agsl/` | AGSL grammar (`grammar.lark`), parser, rules and the policy engine. Depends only on Lark and the Python standard library. |
+| `governance/` | The AutoGen interception hook (`handler.py`), session state, enforcement, audit records and the policy file watcher. |
+| `shared/` | Data types shared by the two packages above. |
+| `policies/v2/` | The policies of the five benchmark scenarios S1 to S5, and the ablated versions. |
+| `benchmark/` | Scenario runner, expected-verdict checks, grid check, mutation tool, fuzzer and the timing and concurrency experiments. |
+| `tests/` | Unit and integration tests. |
+| `results/` | The result files the paper reports (see the table below). |
+| `scripts/` | `reproduce_ijies_revision.ps1` re-runs the experiments added in the revision; `make_fig2.py` draws Fig. 2. |
+
+## Install
+
+Python 3.10 (the paper used CPython 3.10.20 on Windows 11).
+
+```
+python -m venv .venv
+.venv\Scripts\activate          # on Linux or macOS: source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pip install -e . --no-deps
+python -m pytest -q
+```
+
+`requirements-lock.txt` pins every package to the version used for the paper. `pip install -e .` alone also works and installs the direct dependencies listed in `pyproject.toml`.
+
+## Where each result in the paper comes from
+
+Run every command from the repository root. Each one writes to the folder given with `--output-dir`; use a scratch folder such as `results/_scratch` so the published files stay untouched.
+
+| Paper | Command | Published result |
+|---|---|---|
+| Section 5, Table 3: scripted runs of S1 to S5, and the per-rule ablation in Section 5.2 | `python -m benchmark.runner_v2 --mode stub --iterations 10 --no-plots --output-dir results/_scratch` | `results/paper_eval_v2/summary_stub.json` |
+| Section 5, Table 3, Section 5.5: live LLM runs | `python -m benchmark.runner_v2 --mode live --iterations 10 --no-plots --output-dir results/_scratch` (needs `GROQ_API_KEY`, see below) | `results/paper_eval_v2/summary_live.json` |
+| Table 3 (attempt counts per mode, recall and prevention denominators) | `python -m benchmark.attempt_accounting --input-dir results/paper_eval_v2 --output-dir results/_scratch` | `results/ijies_revision/attempt_accounting.json` |
+| Table 4: ablation of rules and shared state | `python -m benchmark.session_ablation --output-dir results/_scratch` | `results/ijies_revision/session_ablation.json` |
+| Section 5.3: grid check of 1,583 states | `python -m benchmark.grid_differential --output-dir results/_scratch` | `results/paper_eval_v2/grid_results.json` |
+| Section 5.3: mutation testing (176, 171 and 152 of 181) | `python -m benchmark.ast_mutator --output-dir results/_scratch`; the two smaller suites with `--leave-out` as in `scripts/reproduce_ijies_revision.ps1` | `results/ijies_revision/mutation_eval.json` and the two subfolders |
+| Section 5.3: payload fuzzing | `python -m benchmark.fuzzer --output-dir results/_scratch` | `results/ijies_revision/fuzzer_results.json` |
+| Section 5.3: alias handling on 55 payloads | `python -m benchmark.eval_realistic_corpus --output-dir results/_scratch` | `results/paper_eval_v2/corpus_table.json` |
+| Section 5.4: engine and hook microbenchmark, rule scaling | `python -m benchmark.microbenchmarks --cpu 2 --output-dir results/_scratch` | `results/ijies_revision/microbenchmark_eval.json` |
+| Table 5: AGSL, Cedar and Rego in one harness | `python -m benchmark.policy_comparison --cpu 2 --output-dir results/_scratch` | `results/ijies_revision/policy_comparison_eval.json` |
+| Table 6: the engines behind the same hook | `python -m benchmark.deployment_comparison --cpu 2 --output-dir results/_scratch` | `results/ijies_revision/deployment_comparison.json` |
+| Section 5.6, Table 7: call limits, simultaneous calls, policy reload, failed calls | `python -m benchmark.concurrency_eval --output-dir results/_scratch` | `results/ijies_revision/concurrency_eval.json`, `concurrency_reload_calls.csv` |
+| Fig. 2 | `python scripts/make_fig2.py results/_scratch/fig2.png` | drawn from `summary_live.json` |
+| Section 4.3: 2,000 concurrent counter increments | `python -m pytest tests/unit/test_state.py` | test |
+
+On Windows, `scripts/reproduce_ijies_revision.ps1` runs all the `results/ijies_revision` experiments in one go. Every file in `results/ijies_revision` records the SHA-256 of the source files that produced it, and they match the files in this repository.
+
+Table 1 compares other systems as described in their own papers; it has no code here.
+
+## What reproduces exactly and what does not
+
+* **Exactly, on any machine:** the scripted S1 to S5 runs, the per-rule ablation, the attempt accounting, Table 4, the grid check, the mutation scores and the list of surviving mutants (the tool fixes `PYTHONHASHSEED=0`), the fuzzing counts, the alias corpus, Table 7, the simultaneous-call trials on one event loop and the forced reloads between the two policy reads.
+* **Run-dependent, as the paper says:** the number of trials over the limit when several threads share one session state (121, 364 and 287 of 500 in the published run), and the number of reloads applied during the 50,000-call reload test (27). The verdict checks in those tests do not depend on the run.
+* **Machine-dependent:** all timings (Section 5.4, Tables 5 and 6). They were measured on an Intel Core i5-1235U laptop, 16 GB RAM, Windows 11, CPython 3.10.20, with the process pinned to logical CPU 2 and other programs closed; each result file records its environment. Other machines give other absolute times; the ratios between engines are the comparable part.
+* **Not repeatable exactly:** the live LLM runs. They call hosted models (`qwen/qwen3.8-27b`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b` on Groq), which the provider can change or retire, and the run recorded the configured model IDs, not the IDs returned by the API. `summary_live.json` holds the recorded run.
+
+## Live runs
+
+Copy `.env.example` to `.env` and set `GROQ_API_KEY` (never commit `.env`). The runner reads the key from `.env` or the environment.
+
+## Licence
+
+MIT, see `LICENSE`.
