@@ -26,13 +26,13 @@ gov = [metrics[i]["overall_gov_mean"] for i in ids]
 
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"], "font.size": 10})
 fig, ax = plt.subplots(figsize=(3.2, 2.3), dpi=600)
-w = 0.38
-bars = [ax.bar([k - w / 2 for k in range(len(ids))], llm, w, label="Model call", color="#3b6fb6", edgecolor="black", linewidth=0.5),
-        ax.bar([k + w / 2 for k in range(len(ids))], gov, w, label="Governance decision", color="#e8a33d", edgecolor="black",
+w, gap = 0.36, 0.04  # bar width and half the space between the two bars of a scenario
+bars = [ax.bar([k - w / 2 - gap for k in range(len(ids))], llm, w, label="Model call", color="#3b6fb6", edgecolor="black", linewidth=0.5),
+        ax.bar([k + w / 2 + gap for k in range(len(ids))], gov, w, label="Governance decision", color="#e8a33d", edgecolor="black",
                linewidth=0.5, hatch="///")]
-for group, form in zip(bars, ("{:.0f}", "{:.2f}")):
+for group, form, shift in zip(bars, ("{:.0f}", "{:.2f}"), (0, 1.5)):  # shift keeps the short bars' labels off the tall bars
     for b in group:
-        ax.annotate(form.format(b.get_height()), (b.get_x() + b.get_width() / 2, b.get_height()), xytext=(0, 1.5),
+        ax.annotate(form.format(b.get_height()), (b.get_x() + b.get_width() / 2, b.get_height()), xytext=(shift, 1.5),
                     textcoords="offset points", ha="center", va="bottom", fontsize=10)
 ax.set_yscale("log")
 ax.set_ylim(0.02, 60000)

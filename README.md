@@ -1,6 +1,6 @@
 # Runtime Governance Engine (RGE)
 
-Code, policies and results for the paper *Runtime Governance Engine: Fail-Closed In-Flight Reference Monitoring for Autonomous Multi-Agent Tool Invocations* (K S Archish, Krishna Karanth G, Athish Suhas M, Rajanishree M, Madhumala R B; submitted to the International Journal of Intelligent Engineering and Systems).
+Code, policies and results for the paper *Runtime Governance Engine: Fail-Closed In-Flight Reference Monitoring for Autonomous Multi-Agent Tool Invocations* (Krishna Karanth G, K S Archish, Athish Suhas M, Rajanishree M, Madhumala R B; submitted to the International Journal of Intelligent Engineering and Systems).
 
 RGE checks every tool call that an AutoGen agent sends over the message bus before the tool runs. Policies are written in the Agent Security Language (AGSL): role-based permissions, approval by a named agent, escalation, session-wide call limits and time windows. A governed call that violates the policy, or whose arguments cannot be read unambiguously, is blocked.
 
@@ -62,6 +62,14 @@ Table 1 compares other systems as described in their own papers; it has no code 
 * **Run-dependent, as the paper says:** the number of trials over the limit when several threads share one session state (121, 364 and 287 of 500 in the published run), and the number of reloads applied during the 50,000-call reload test (27). The verdict checks in those tests do not depend on the run.
 * **Machine-dependent:** all timings (Section 5.4, Tables 5 and 6). They were measured on an Intel Core i5-1235U laptop, 16 GB RAM, Windows 11, CPython 3.10.20, with the process pinned to logical CPU 2 and other programs closed; each result file records its environment. Other machines give other absolute times, and repeated runs on the same machine differ by a few percent; the orderings between engines are the comparable part.
 * **Not repeatable exactly:** the live LLM runs. They call hosted models (`qwen/qwen3.8-27b`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b` on Groq), which the provider can change or retire, and the run recorded the configured model IDs, not the IDs returned by the API. `summary_live.json` holds the recorded run.
+
+## Names and comments in the code
+
+Some names and comments are older than the paper's wording. They stay as they are because the result files record the SHA-256 of these source files.
+
+* **"Independent oracle"** (`IndependentOracle`, "independent specification oracle"): the expected verdicts are written separately from the engine code, but by the same authors. They are not an independent specification or audit (Sections 5.3 and 6.2 of the paper).
+* **"Pre-registered"** (fuzzer): the payload classes and their expected outcomes are listed in `benchmark/fuzzer_spec.json`. They were not registered with a third party.
+* **"Phase" and "Step" numbers** in headers and test names refer to stages of the development work.
 
 ## Live runs
 
