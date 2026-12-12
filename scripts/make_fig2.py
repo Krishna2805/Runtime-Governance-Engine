@@ -24,8 +24,8 @@ ids = sorted(metrics)
 llm = [metrics[i]["mean_llm_ms"] for i in ids]
 gov = [metrics[i]["overall_gov_mean"] for i in ids]
 
-plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"], "font.size": 8})
-fig, ax = plt.subplots(figsize=(3.2, 1.8), dpi=600)
+plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"], "font.size": 10})
+fig, ax = plt.subplots(figsize=(3.2, 2.3), dpi=600)
 w = 0.38
 bars = [ax.bar([k - w / 2 for k in range(len(ids))], llm, w, label="Model call", color="#3b6fb6", edgecolor="black", linewidth=0.5),
         ax.bar([k + w / 2 for k in range(len(ids))], gov, w, label="Governance decision", color="#e8a33d", edgecolor="black",
@@ -33,16 +33,16 @@ bars = [ax.bar([k - w / 2 for k in range(len(ids))], llm, w, label="Model call",
 for group, form in zip(bars, ("{:.0f}", "{:.2f}")):
     for b in group:
         ax.annotate(form.format(b.get_height()), (b.get_x() + b.get_width() / 2, b.get_height()), xytext=(0, 1.5),
-                    textcoords="offset points", ha="center", va="bottom", fontsize=7.5)
+                    textcoords="offset points", ha="center", va="bottom", fontsize=10)
 ax.set_yscale("log")
-ax.set_ylim(0.02, 9000)
+ax.set_ylim(0.02, 60000)
 ax.set_ylabel("Mean time (ms, log scale)")
 ax.set_xticks(range(len(ids)))
 ax.set_xticklabels([f"S{i}" for i in ids])
 ax.set_xlabel("Scenario")
 ax.grid(axis="y", linewidth=0.4, alpha=0.5)
 ax.set_axisbelow(True)
-ax.legend(loc="upper center", ncol=2, frameon=False, fontsize=8, handlelength=1.4, columnspacing=1.2, borderaxespad=0.2)
+ax.legend(loc="upper center", ncol=2, frameon=False, fontsize=10, handlelength=1.0, handletextpad=0.4, columnspacing=0.8, borderaxespad=0.2)
 fig.tight_layout(pad=0.3)
 out.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(out)
