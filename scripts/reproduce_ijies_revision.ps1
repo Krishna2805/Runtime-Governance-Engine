@@ -1,12 +1,12 @@
 # Re-runs every experiment added for the IJIES revision. No API key or network is needed.
 #
-#   powershell -ExecutionPolicy Bypass -File scripts\reproduce_ijies_revision.ps1 [-Cpu 2] [-OutputDir results\ijies_revision]
+#   powershell -ExecutionPolicy Bypass -File scripts\reproduce_ijies_revision.ps1 [-Cpu 2] [-OutputDir results\_scratch\ijies_revision]
 #
 # Timing steps: close other programs and plug the laptop in first. -Cpu pins the process to one
 # logical CPU; on a CPU with fast and slow cores choose a fast one (logical CPUs 0-3 on an i5-1235U).
 param(
     [int]$Cpu = 2,
-    [string]$OutputDir = "results\ijies_revision",
+    [string]$OutputDir = "results\_scratch\ijies_revision",  # the published files in results\ijies_revision stay untouched
     [switch]$TimingOnly
 )
 $ErrorActionPreference = "Stop"
