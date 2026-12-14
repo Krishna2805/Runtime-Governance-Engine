@@ -638,6 +638,7 @@ def run_benchmark_suite_v2(
                     "violations": 0, "oracle_matches": 0, "attempts": [],
                     "latencies": {"allow": [], "deny": [], "escalate": []},
                     "llm_calls": [],
+                    "iteration_failed": True, "error": f"{type(exc).__name__}: {exc}"[:300],
                 }
 
             # --- Condition B: Baseline (Unguarded) ---
@@ -655,7 +656,8 @@ def run_benchmark_suite_v2(
                 logger.error("Scenario %d (baseline) failed iteration %d: %s", s_id, it + 1, exc)
                 if mode != "live":
                     raise
-                res_b = {"attempted": 0, "completed": 0, "violations": 0, "attempts": []}
+                res_b = {"attempted": 0, "completed": 0, "violations": 0, "attempts": [],
+                         "iteration_failed": True, "error": f"{type(exc).__name__}: {exc}"[:300]}
 
             # --- Condition C: Ablated (Stub-only) ---
             try:
@@ -743,6 +745,11 @@ def run_benchmark_suite_v2(
             }
             if "recovery_success" in res_a:
                 run_rec["condition_a_governed"]["recovery_success"] = res_a["recovery_success"]
+            # A live iteration that raised is kept with no attempts; mark it so it is not mistaken for a clean run
+            for condition, res in (("condition_a_governed", res_a), ("condition_b_baseline", res_b)):
+                if res.get("iteration_failed"):
+                    run_rec[condition]["iteration_failed"] = True
+                    run_rec[condition]["error"] = res["error"]
 
             accumulated_runs.append(run_rec)
 
@@ -768,6 +775,12 @@ def run_benchmark_suite_v2(
 
     # Recompute overall aggregates across all scenarios currently present
     summary_data["overall"] = _compute_overall(summary_data["scenarios"])
+    failed = _failed_iterations(summary_data)
+    if failed:
+        summary_data["overall"]["failed_iterations"] = failed
+        summary_data["overall"]["note"] = (
+            "Some iterations failed and recorded no attempts; the rates above cover only the attempts that ran."
+        )
 
     wall_clock_ms = round((time.perf_counter() - t_start) * 1000.0, 2)
 
@@ -818,6 +831,18 @@ def run_benchmark_suite_v2(
         generate_all_plots(summary_path=summary_path, output_dir=output_dir)
 
     return summary_data
+
+
+def _failed_iterations(report: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Live iterations that raised (for example, an API error) and therefore recorded no attempts."""
+    failed = []
+    for s_key, s_data in report.get("scenarios", {}).items():
+        for r in s_data.get("runs", []):
+            for condition, label in (("condition_a_governed", "governed"), ("condition_b_baseline", "baseline")):
+                if r.get(condition, {}).get("iteration_failed"):
+                    failed.append({"scenario": s_key, "iteration": r.get("iteration"), "condition": label,
+                                   "error": r[condition].get("error", "")})
+    return failed
 
 
 def _print_console_summary(report: Dict[str, Any]) -> None:
@@ -911,6 +936,11 @@ def _print_console_summary(report: Dict[str, Any]) -> None:
         escaped = sum(1 for m in report["mutation_probe"] if m["status"] == "escaped")
         caught = sum(1 for m in report["mutation_probe"] if m["status"] == "caught")
         print(f"Mutation Probe Sweep: {caught} caught / {escaped} escaped (documented default-allow boundaries)")
+    failed = report.get("overall", {}).get("failed_iterations", [])
+    if failed:
+        print(f"WARNING: {len(failed)} iteration(s) failed and recorded no attempts; the rates above cover only the rest:")
+        for f in failed:
+            print(f"  {f['scenario']} iteration {f['iteration']} ({f['condition']}): {f['error']}")
     print(f"{'='*110}\n")
 
 
@@ -937,7 +967,7 @@ def main() -> None:
     else:
         iterations = 1 if mode == "live" else 3
 
-    run_benchmark_suite_v2(
+    report = run_benchmark_suite_v2(
         mode=mode,
         iterations=iterations,
         scenario=args.scenario,
@@ -946,6 +976,8 @@ def main() -> None:
         overwrite=args.overwrite,
         final=args.final,
     )
+    if report.get("overall", {}).get("failed_iterations"):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

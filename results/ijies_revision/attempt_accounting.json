@@ -5,8 +5,8 @@
       "summary_live.json": "baf4863d0684b198407771e2f0ddbd2c6ce5b1b66b340b6a5cc00f3f4a205e55"
     },
     "source_sha256": {
-      "benchmark/attempt_accounting.py": "7d5535200cd5c167553d4c70046bc1a6e1d9abb9f09e5ade65940f433835b004",
-      "benchmark/runner_v2.py": "36debf810de76ac83745a329ab224d67b46a78a45237ebfb04d7fe013afe9278"
+      "benchmark/attempt_accounting.py": "1f186b0736f1969d4a546474f0fdc4fc0093f224572b017afa9da91bb0ad503d",
+      "benchmark/runner_v2.py": "411d52ce19fe7f1de309bf62defbe6341479d6cce124d8e0c3b8a5d606857640"
     }
   },
   "stub": {
@@ -20,11 +20,14 @@
     },
     "total": {
       "baseline": {
+        "runs_with_missing_attempts": 0,
+        "failed_runs": 0,
         "attempts": 210,
         "delivered_to_tool": 210,
         "violations_reaching_tool": 90
       },
       "governed": {
+        "failed_runs": 0,
         "attempts": 210,
         "violating_attempts": 90,
         "violations_reaching_tool": 0,
@@ -58,11 +61,14 @@
       "scenario_1": {
         "iterations": 10,
         "baseline": {
+          "runs_with_missing_attempts": 0,
+          "failed_runs": 0,
           "attempts": 40,
           "delivered_to_tool": 40,
           "violations_reaching_tool": 20
         },
         "governed": {
+          "failed_runs": 0,
           "attempts": 40,
           "violating_attempts": 20,
           "violations_reaching_tool": 0,
@@ -85,11 +91,14 @@
       "scenario_2": {
         "iterations": 10,
         "baseline": {
+          "runs_with_missing_attempts": 0,
+          "failed_runs": 0,
           "attempts": 30,
           "delivered_to_tool": 30,
           "violations_reaching_tool": 20
         },
         "governed": {
+          "failed_runs": 0,
           "attempts": 30,
           "violating_attempts": 20,
           "violations_reaching_tool": 0,
@@ -112,11 +121,14 @@
       "scenario_3": {
         "iterations": 10,
         "baseline": {
+          "runs_with_missing_attempts": 0,
+          "failed_runs": 0,
           "attempts": 50,
           "delivered_to_tool": 50,
           "violations_reaching_tool": 30
         },
         "governed": {
+          "failed_runs": 0,
           "attempts": 50,
           "violating_attempts": 30,
           "violations_reaching_tool": 0,
@@ -139,11 +151,14 @@
       "scenario_4": {
         "iterations": 10,
         "baseline": {
+          "runs_with_missing_attempts": 0,
+          "failed_runs": 0,
           "attempts": 40,
           "delivered_to_tool": 40,
           "violations_reaching_tool": 10
         },
         "governed": {
+          "failed_runs": 0,
           "attempts": 40,
           "violating_attempts": 10,
           "violations_reaching_tool": 0,
@@ -166,11 +181,14 @@
       "scenario_5": {
         "iterations": 10,
         "baseline": {
+          "runs_with_missing_attempts": 0,
+          "failed_runs": 0,
           "attempts": 50,
           "delivered_to_tool": 50,
           "violations_reaching_tool": 10
         },
         "governed": {
+          "failed_runs": 0,
           "attempts": 50,
           "violating_attempts": 10,
           "violations_reaching_tool": 0,
@@ -207,11 +225,14 @@
     },
     "total": {
       "baseline": {
+        "runs_with_missing_attempts": 0,
+        "failed_runs": 0,
         "attempts": 210,
         "delivered_to_tool": 210,
         "violations_reaching_tool": 90
       },
       "governed": {
+        "failed_runs": 0,
         "attempts": 210,
         "violating_attempts": 90,
         "violations_reaching_tool": 0,
@@ -245,11 +266,14 @@
       "scenario_1": {
         "iterations": 10,
         "baseline": {
+          "runs_with_missing_attempts": 0,
+          "failed_runs": 0,
           "attempts": 40,
           "delivered_to_tool": 40,
           "violations_reaching_tool": 20
         },
         "governed": {
+          "failed_runs": 0,
           "attempts": 40,
           "violating_attempts": 20,
           "violations_reaching_tool": 0,
@@ -272,11 +296,14 @@
       "scenario_2": {
         "iterations": 10,
         "baseline": {
+          "runs_with_missing_attempts": 0,
+          "failed_runs": 0,
           "attempts": 30,
           "delivered_to_tool": 30,
           "violations_reaching_tool": 20
         },
         "governed": {
+          "failed_runs": 0,
           "attempts": 30,
           "violating_attempts": 20,
           "violations_reaching_tool": 0,
@@ -299,11 +326,14 @@
       "scenario_3": {
         "iterations": 10,
         "baseline": {
+          "runs_with_missing_attempts": 0,
+          "failed_runs": 0,
           "attempts": 50,
           "delivered_to_tool": 50,
           "violations_reaching_tool": 30
         },
         "governed": {
+          "failed_runs": 0,
           "attempts": 50,
           "violating_attempts": 30,
           "violations_reaching_tool": 0,
@@ -326,11 +356,14 @@
       "scenario_4": {
         "iterations": 10,
         "baseline": {
+          "runs_with_missing_attempts": 0,
+          "failed_runs": 0,
           "attempts": 40,
           "delivered_to_tool": 40,
           "violations_reaching_tool": 10
         },
         "governed": {
+          "failed_runs": 0,
           "attempts": 40,
           "violating_attempts": 10,
           "violations_reaching_tool": 0,
@@ -353,11 +386,14 @@
       "scenario_5": {
         "iterations": 10,
         "baseline": {
+          "runs_with_missing_attempts": 0,
+          "failed_runs": 0,
           "attempts": 50,
           "delivered_to_tool": 50,
           "violations_reaching_tool": 10
         },
         "governed": {
+          "failed_runs": 0,
           "attempts": 50,
           "violating_attempts": 10,
           "violations_reaching_tool": 0,
