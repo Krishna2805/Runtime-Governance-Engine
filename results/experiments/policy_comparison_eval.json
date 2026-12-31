@@ -1,0 +1,1763 @@
+{
+  "metadata": {
+    "data_source": "synthetic",
+    "timestamp": "2026-12-04T04:00:34.424975+00:00",
+    "environment": {
+      "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+      "logical_cpus": 12,
+      "ram_gb": 15.7,
+      "os": "Windows 11 (10.0.26300)",
+      "python": "CPython 3.10.20",
+      "packages": {
+        "autogen-core": "0.7.5",
+        "lark": "1.2.2",
+        "cedarpy": "4.12.2",
+        "regopy": "1.5.2"
+      },
+      "engines_behind_the_bindings": {
+        "cedarpy": "Cedar 4.12 (Rust); the package does not report the patch version",
+        "regopy": "rego-cpp 1.5.2 (HEAD:74af308, Sat, 4 Jul 2026 15:51:41 +0100) MSVC 19.51.36248.0 on windows"
+      },
+      "garbage_collector_enabled": true,
+      "clock": "time.perf_counter_ns",
+      "pinned_to_logical_cpu": 2,
+      "on_ac_power": true,
+      "cpu_in_use_before_start_pct": 2.8
+    },
+    "iterations_per_run": 10000,
+    "warmup_discarded": 500,
+    "runs_in_one_process": 5,
+    "order": "one call per engine in each iteration, engine order shuffled every iteration",
+    "audit_logging": "output suppressed (logging.disable); the hook still builds each audit record",
+    "engine_inputs": "Cedar and Rego receive ready-made inputs with the counter, approvals and hour filled in; building them is not timed. Rego's time includes loading the JSON input. deployment_comparison.py times all engines behind the hook, adapter included.",
+    "ratio_definition": "times_agsl_engine = median of the per-run p50 divided by that of AGSL (engine.check)",
+    "source_sha256": {
+      "benchmark/policy_comparison.py": "d7516d6590d32bd2518baf5640f469a0236daea8b7e5b749491ecdefdc4a7994",
+      "benchmark/grid_differential.py": "2e3d8157043159aa90156ebe31b676905ab24bc08a8c769a46de9a1bce9898e9",
+      "agsl/engine.py": "8e62a059573b66b74308705694a027844f19c36ca8db429ccf253d66affe6d6a",
+      "agsl/rules.py": "03d8e192f1a626f979be80cd96882bc2aa9292c18c1e753ae116c7c9f4deb011",
+      "governance/handler.py": "37d2ff8f5204e490aa0b265eccba2821009b03434d82f67666e51773cdbe6842",
+      "governance/state.py": "15c449f7e2d4f92fa95d79f14d5c189777cacd98d2d2e5c0502c24ef21712dfe"
+    },
+    "packages": {
+      "cedarpy": "4.12.2",
+      "regopy": "1.5.2",
+      "lark": "1.2.2"
+    },
+    "timed_spans": {
+      "Cedar (per-call parse)": {
+        "span": "cedarpy.is_authorized(req, policy_text, entities=[])",
+        "description": "Full authorization evaluation including per-invocation Cedar policy syntax parsing and AST construction."
+      },
+      "Cedar (pre-parsed PolicySet)": {
+        "span": "cedarpy.is_authorized(req, parsed_policyset, entities=[])",
+        "description": "In-memory authorization evaluation against a pre-parsed cedarpy.PolicySet instance."
+      },
+      "Rego (query only)": {
+        "span": "rego_interp.set_input_term(json_str) ; rego_interp.query('data.authz.allow')",
+        "description": "In-memory Rego evaluation loading JSON input term into pre-compiled module and querying allow rule."
+      },
+      "AGSL (engine.check)": {
+        "span": "agsl_engine.check(query)",
+        "description": "In-memory candidate indexing and AST rule matching alone."
+      },
+      "AGSL (handler.on_send)": {
+        "span": "await agsl_handler.on_send(msg, message_context=ctx, recipient=sink)",
+        "description": "Complete AutoGen intervention handler execution: SessionState read, argument JSON extraction, context building, engine evaluation, and enforcement."
+      }
+    }
+  },
+  "grid_correctness": {
+    "S1": {
+      "total": 88,
+      "agsl_disagreements": 0,
+      "cedar_disagreements": 0,
+      "rego_disagreements": 0
+    },
+    "S2": {
+      "total": 1443,
+      "agsl_disagreements": 0,
+      "cedar_disagreements": 0,
+      "rego_disagreements": 0
+    },
+    "S3": {
+      "total": 32,
+      "agsl_disagreements": 0,
+      "cedar_disagreements": 0,
+      "rego_disagreements": 0
+    },
+    "S4": {
+      "total": 10,
+      "agsl_disagreements": 0,
+      "cedar_disagreements": 0,
+      "rego_disagreements": 0
+    },
+    "total_disagreements": 0
+  },
+  "scenarios": {
+    "S1": {
+      "policy_loc": {
+        "AGSL": 2,
+        "Cedar": 3,
+        "Rego": 11
+      },
+      "decisions_all_runs": {
+        "AGSL (engine.check)": {
+          "deny": 50000
+        },
+        "AGSL (handler.on_send)": {
+          "deny": 50000
+        },
+        "Cedar (per-call parse)": {
+          "deny": 50000
+        },
+        "Cedar (pre-parsed)": {
+          "deny": 50000
+        },
+        "Rego (query only)": {
+          "deny": 50000
+        }
+      },
+      "latency_us": {
+        "AGSL (engine.check)": {
+          "median_p50_us": 9.6,
+          "spread_p50_us": {
+            "min": 8.1,
+            "max": 11.3,
+            "range": 3.2
+          },
+          "median_p95_us": 14.2,
+          "spread_p95_us": {
+            "min": 11.8,
+            "max": 19.9,
+            "range": 8.1
+          },
+          "median_p99_us": 18.1
+        },
+        "AGSL (handler.on_send)": {
+          "median_p50_us": 63.1,
+          "spread_p50_us": {
+            "min": 54.4,
+            "max": 68.4,
+            "range": 14.0
+          },
+          "median_p95_us": 87.1,
+          "spread_p95_us": {
+            "min": 70.9,
+            "max": 127.4,
+            "range": 56.5
+          },
+          "median_p99_us": 157.0
+        },
+        "Cedar (per-call parse)": {
+          "median_p50_us": 149.3,
+          "spread_p50_us": {
+            "min": 124.5,
+            "max": 163.6,
+            "range": 39.1
+          },
+          "median_p95_us": 195.6,
+          "spread_p95_us": {
+            "min": 158.8,
+            "max": 268.9,
+            "range": 110.1
+          },
+          "median_p99_us": 248.2
+        },
+        "Cedar (pre-parsed)": {
+          "median_p50_us": 76.7,
+          "spread_p50_us": {
+            "min": 64.4,
+            "max": 92.4,
+            "range": 28.0
+          },
+          "median_p95_us": 114.5,
+          "spread_p95_us": {
+            "min": 94.4,
+            "max": 158.6,
+            "range": 64.2
+          },
+          "median_p99_us": 157.9
+        },
+        "Rego (query only)": {
+          "median_p50_us": 723.0,
+          "spread_p50_us": {
+            "min": 628.1,
+            "max": 781.0,
+            "range": 152.9
+          },
+          "median_p95_us": 891.4,
+          "spread_p95_us": {
+            "min": 702.9,
+            "max": 1249.2,
+            "range": 546.3
+          },
+          "median_p99_us": 987.8
+        }
+      },
+      "times_agsl_engine": {
+        "AGSL (engine.check)": 1.0,
+        "AGSL (handler.on_send)": 6.57,
+        "Cedar (per-call parse)": 15.55,
+        "Cedar (pre-parsed)": 7.99,
+        "Rego (query only)": 75.31
+      }
+    },
+    "S2": {
+      "policy_loc": {
+        "AGSL": 2,
+        "Cedar": 3,
+        "Rego": 13
+      },
+      "decisions_all_runs": {
+        "AGSL (engine.check)": {
+          "allow": 50000
+        },
+        "AGSL (handler.on_send)": {
+          "allow": 50000
+        },
+        "Cedar (per-call parse)": {
+          "allow": 50000
+        },
+        "Cedar (pre-parsed)": {
+          "allow": 50000
+        },
+        "Rego (query only)": {
+          "allow": 50000
+        }
+      },
+      "latency_us": {
+        "AGSL (engine.check)": {
+          "median_p50_us": 9.9,
+          "spread_p50_us": {
+            "min": 8.5,
+            "max": 10.8,
+            "range": 2.3
+          },
+          "median_p95_us": 13.9,
+          "spread_p95_us": {
+            "min": 12.7,
+            "max": 15.6,
+            "range": 2.9
+          },
+          "median_p99_us": 19.9
+        },
+        "AGSL (handler.on_send)": {
+          "median_p50_us": 64.9,
+          "spread_p50_us": {
+            "min": 55.6,
+            "max": 69.1,
+            "range": 13.5
+          },
+          "median_p95_us": 78.0,
+          "spread_p95_us": {
+            "min": 72.7,
+            "max": 89.9,
+            "range": 17.2
+          },
+          "median_p99_us": 105.1
+        },
+        "Cedar (per-call parse)": {
+          "median_p50_us": 169.9,
+          "spread_p50_us": {
+            "min": 150.1,
+            "max": 186.2,
+            "range": 36.1
+          },
+          "median_p95_us": 208.7,
+          "spread_p95_us": {
+            "min": 188.7,
+            "max": 237.7,
+            "range": 49.0
+          },
+          "median_p99_us": 256.3
+        },
+        "Cedar (pre-parsed)": {
+          "median_p50_us": 81.0,
+          "spread_p50_us": {
+            "min": 72.3,
+            "max": 88.9,
+            "range": 16.6
+          },
+          "median_p95_us": 118.8,
+          "spread_p95_us": {
+            "min": 107.0,
+            "max": 132.4,
+            "range": 25.4
+          },
+          "median_p99_us": 154.0
+        },
+        "Rego (query only)": {
+          "median_p50_us": 886.5,
+          "spread_p50_us": {
+            "min": 764.5,
+            "max": 945.8,
+            "range": 181.3
+          },
+          "median_p95_us": 993.1,
+          "spread_p95_us": {
+            "min": 881.2,
+            "max": 1150.7,
+            "range": 269.5
+          },
+          "median_p99_us": 1139.0
+        }
+      },
+      "times_agsl_engine": {
+        "AGSL (engine.check)": 1.0,
+        "AGSL (handler.on_send)": 6.56,
+        "Cedar (per-call parse)": 17.16,
+        "Cedar (pre-parsed)": 8.18,
+        "Rego (query only)": 89.55
+      }
+    },
+    "S3": {
+      "policy_loc": {
+        "AGSL": 3,
+        "Cedar": 10,
+        "Rego": 23
+      },
+      "decisions_all_runs": {
+        "AGSL (engine.check)": {
+          "allow": 50000
+        },
+        "AGSL (handler.on_send)": {
+          "allow": 50000
+        },
+        "Cedar (per-call parse)": {
+          "allow": 50000
+        },
+        "Cedar (pre-parsed)": {
+          "allow": 50000
+        },
+        "Rego (query only)": {
+          "allow": 50000
+        }
+      },
+      "latency_us": {
+        "AGSL (engine.check)": {
+          "median_p50_us": 8.4,
+          "spread_p50_us": {
+            "min": 7.0,
+            "max": 8.7,
+            "range": 1.7
+          },
+          "median_p95_us": 11.9,
+          "spread_p95_us": {
+            "min": 9.8,
+            "max": 12.5,
+            "range": 2.7
+          },
+          "median_p99_us": 17.1
+        },
+        "AGSL (handler.on_send)": {
+          "median_p50_us": 63.5,
+          "spread_p50_us": {
+            "min": 53.3,
+            "max": 64.9,
+            "range": 11.6
+          },
+          "median_p95_us": 79.3,
+          "spread_p95_us": {
+            "min": 67.2,
+            "max": 89.1,
+            "range": 21.9
+          },
+          "median_p99_us": 108.7
+        },
+        "Cedar (per-call parse)": {
+          "median_p50_us": 230.1,
+          "spread_p50_us": {
+            "min": 196.3,
+            "max": 237.7,
+            "range": 41.4
+          },
+          "median_p95_us": 286.3,
+          "spread_p95_us": {
+            "min": 235.3,
+            "max": 298.9,
+            "range": 63.6
+          },
+          "median_p99_us": 349.1
+        },
+        "Cedar (pre-parsed)": {
+          "median_p50_us": 89.1,
+          "spread_p50_us": {
+            "min": 76.5,
+            "max": 93.3,
+            "range": 16.8
+          },
+          "median_p95_us": 130.3,
+          "spread_p95_us": {
+            "min": 110.0,
+            "max": 136.1,
+            "range": 26.1
+          },
+          "median_p99_us": 168.4
+        },
+        "Rego (query only)": {
+          "median_p50_us": 1162.5,
+          "spread_p50_us": {
+            "min": 985.8,
+            "max": 1187.1,
+            "range": 201.3
+          },
+          "median_p95_us": 1343.1,
+          "spread_p95_us": {
+            "min": 1086.3,
+            "max": 1420.3,
+            "range": 334.0
+          },
+          "median_p99_us": 1552.8
+        }
+      },
+      "times_agsl_engine": {
+        "AGSL (engine.check)": 1.0,
+        "AGSL (handler.on_send)": 7.56,
+        "Cedar (per-call parse)": 27.39,
+        "Cedar (pre-parsed)": 10.61,
+        "Rego (query only)": 138.39
+      }
+    },
+    "S4": {
+      "policy_loc": {
+        "AGSL": 1,
+        "Cedar": 3,
+        "Rego": 7
+      },
+      "decisions_all_runs": {
+        "AGSL (engine.check)": {
+          "allow": 50000
+        },
+        "AGSL (handler.on_send)": {
+          "allow": 50000
+        },
+        "Cedar (per-call parse)": {
+          "allow": 50000
+        },
+        "Cedar (pre-parsed)": {
+          "allow": 50000
+        },
+        "Rego (query only)": {
+          "allow": 50000
+        }
+      },
+      "latency_us": {
+        "AGSL (engine.check)": {
+          "median_p50_us": 7.5,
+          "spread_p50_us": {
+            "min": 6.5,
+            "max": 8.7,
+            "range": 2.2
+          },
+          "median_p95_us": 10.8,
+          "spread_p95_us": {
+            "min": 9.5,
+            "max": 13.7,
+            "range": 4.2
+          },
+          "median_p99_us": 14.8
+        },
+        "AGSL (handler.on_send)": {
+          "median_p50_us": 60.9,
+          "spread_p50_us": {
+            "min": 52.4,
+            "max": 67.4,
+            "range": 15.0
+          },
+          "median_p95_us": 72.9,
+          "spread_p95_us": {
+            "min": 66.0,
+            "max": 98.0,
+            "range": 32.0
+          },
+          "median_p99_us": 93.0
+        },
+        "Cedar (per-call parse)": {
+          "median_p50_us": 161.5,
+          "spread_p50_us": {
+            "min": 141.5,
+            "max": 182.4,
+            "range": 40.9
+          },
+          "median_p95_us": 199.9,
+          "spread_p95_us": {
+            "min": 177.4,
+            "max": 261.4,
+            "range": 84.0
+          },
+          "median_p99_us": 239.6
+        },
+        "Cedar (pre-parsed)": {
+          "median_p50_us": 80.8,
+          "spread_p50_us": {
+            "min": 71.6,
+            "max": 98.9,
+            "range": 27.3
+          },
+          "median_p95_us": 118.8,
+          "spread_p95_us": {
+            "min": 105.5,
+            "max": 151.1,
+            "range": 45.6
+          },
+          "median_p99_us": 143.6
+        },
+        "Rego (query only)": {
+          "median_p50_us": 790.6,
+          "spread_p50_us": {
+            "min": 684.9,
+            "max": 895.7,
+            "range": 210.8
+          },
+          "median_p95_us": 894.5,
+          "spread_p95_us": {
+            "min": 788.1,
+            "max": 1159.4,
+            "range": 371.3
+          },
+          "median_p99_us": 1025.1
+        }
+      },
+      "times_agsl_engine": {
+        "AGSL (engine.check)": 1.0,
+        "AGSL (handler.on_send)": 8.12,
+        "Cedar (per-call parse)": 21.53,
+        "Cedar (pre-parsed)": 10.77,
+        "Rego (query only)": 105.41
+      }
+    }
+  },
+  "runs_raw": [
+    {
+      "S1": {
+        "policy_loc": {
+          "AGSL": 2,
+          "Cedar": 3,
+          "Rego": 11
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 8.1,
+            "p95": 11.8,
+            "p99": 16.1,
+            "max": 308.6,
+            "mean": 8.3254
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 54.4,
+            "p95": 70.9,
+            "p99": 130.8,
+            "max": 1117.2,
+            "mean": 55.5888
+          },
+          "Cedar (per-call parse)": {
+            "p50": 124.5,
+            "p95": 158.8,
+            "p99": 209.1,
+            "max": 2249.3,
+            "mean": 127.2701
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 64.4,
+            "p95": 94.4,
+            "p99": 133.4,
+            "max": 2667.4,
+            "mean": 70.6601
+          },
+          "Rego (query only)": {
+            "p50": 628.1,
+            "p95": 702.9,
+            "p99": 824.3,
+            "max": 3587.8,
+            "mean": 640.8061
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "deny": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "deny": 10000
+          },
+          "Cedar (per-call parse)": {
+            "deny": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "deny": 10000
+          },
+          "Rego (query only)": {
+            "deny": 10000
+          }
+        }
+      },
+      "S2": {
+        "policy_loc": {
+          "AGSL": 2,
+          "Cedar": 3,
+          "Rego": 13
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 8.5,
+            "p95": 12.7,
+            "p99": 19.9,
+            "max": 582.9,
+            "mean": 8.834
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 55.6,
+            "p95": 72.9,
+            "p99": 105.1,
+            "max": 1908.7,
+            "mean": 56.1007
+          },
+          "Cedar (per-call parse)": {
+            "p50": 150.1,
+            "p95": 188.7,
+            "p99": 255.2,
+            "max": 5086.5,
+            "mean": 152.367
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 72.3,
+            "p95": 107.0,
+            "p99": 154.0,
+            "max": 3229.7,
+            "mean": 79.7682
+          },
+          "Rego (query only)": {
+            "p50": 764.5,
+            "p95": 881.2,
+            "p99": 1099.7,
+            "max": 15157.4,
+            "mean": 793.1971
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      },
+      "S3": {
+        "policy_loc": {
+          "AGSL": 3,
+          "Cedar": 10,
+          "Rego": 23
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 7.0,
+            "p95": 9.8,
+            "p99": 16.5,
+            "max": 251.0,
+            "mean": 6.9836
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 53.3,
+            "p95": 67.2,
+            "p99": 90.7,
+            "max": 2758.6,
+            "mean": 53.8888
+          },
+          "Cedar (per-call parse)": {
+            "p50": 196.3,
+            "p95": 235.3,
+            "p99": 294.2,
+            "max": 4852.1,
+            "mean": 197.4875
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 76.5,
+            "p95": 110.0,
+            "p99": 145.9,
+            "max": 4007.0,
+            "mean": 83.693
+          },
+          "Rego (query only)": {
+            "p50": 985.8,
+            "p95": 1086.3,
+            "p99": 1314.0,
+            "max": 6495.9,
+            "mean": 1009.8396
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      },
+      "S4": {
+        "policy_loc": {
+          "AGSL": 1,
+          "Cedar": 3,
+          "Rego": 7
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 6.5,
+            "p95": 9.5,
+            "p99": 14.8,
+            "max": 484.8,
+            "mean": 6.7178
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 52.4,
+            "p95": 66.0,
+            "p99": 92.0,
+            "max": 1519.2,
+            "mean": 52.9025
+          },
+          "Cedar (per-call parse)": {
+            "p50": 141.5,
+            "p95": 177.4,
+            "p99": 238.9,
+            "max": 4632.1,
+            "mean": 144.6329
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 71.6,
+            "p95": 105.5,
+            "p99": 143.6,
+            "max": 4153.4,
+            "mean": 79.3522
+          },
+          "Rego (query only)": {
+            "p50": 684.9,
+            "p95": 788.1,
+            "p99": 985.3,
+            "max": 11703.0,
+            "mean": 705.3548
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      }
+    },
+    {
+      "S1": {
+        "policy_loc": {
+          "AGSL": 2,
+          "Cedar": 3,
+          "Rego": 11
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 8.9,
+            "p95": 12.8,
+            "p99": 16.3,
+            "max": 1135.4,
+            "mean": 9.2694
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 60.1,
+            "p95": 75.6,
+            "p99": 149.2,
+            "max": 1295.6,
+            "mean": 60.8057
+          },
+          "Cedar (per-call parse)": {
+            "p50": 137.3,
+            "p95": 174.2,
+            "p99": 227.5,
+            "max": 4211.3,
+            "mean": 141.8912
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 69.2,
+            "p95": 102.7,
+            "p99": 148.3,
+            "max": 924.0,
+            "mean": 77.241
+          },
+          "Rego (query only)": {
+            "p50": 690.4,
+            "p95": 771.3,
+            "p99": 907.1,
+            "max": 11696.9,
+            "mean": 708.0934
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "deny": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "deny": 10000
+          },
+          "Cedar (per-call parse)": {
+            "deny": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "deny": 10000
+          },
+          "Rego (query only)": {
+            "deny": 10000
+          }
+        }
+      },
+      "S2": {
+        "policy_loc": {
+          "AGSL": 2,
+          "Cedar": 3,
+          "Rego": 13
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 9.3,
+            "p95": 13.1,
+            "p99": 17.5,
+            "max": 179.5,
+            "mean": 9.3921
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 61.0,
+            "p95": 72.7,
+            "p99": 98.2,
+            "max": 1570.8,
+            "mean": 60.7109
+          },
+          "Cedar (per-call parse)": {
+            "p50": 159.5,
+            "p95": 194.9,
+            "p99": 235.0,
+            "max": 2367.8,
+            "mean": 162.7763
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 76.7,
+            "p95": 110.8,
+            "p99": 144.3,
+            "max": 10960.4,
+            "mean": 85.6225
+          },
+          "Rego (query only)": {
+            "p50": 842.9,
+            "p95": 931.1,
+            "p99": 1065.9,
+            "max": 5559.8,
+            "mean": 857.1196
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      },
+      "S3": {
+        "policy_loc": {
+          "AGSL": 3,
+          "Cedar": 10,
+          "Rego": 23
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 7.9,
+            "p95": 11.0,
+            "p99": 17.1,
+            "max": 659.4,
+            "mean": 7.9268
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 59.4,
+            "p95": 75.5,
+            "p99": 108.7,
+            "max": 2609.5,
+            "mean": 59.697
+          },
+          "Cedar (per-call parse)": {
+            "p50": 219.3,
+            "p95": 267.1,
+            "p99": 349.1,
+            "max": 19292.4,
+            "mean": 223.0319
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 85.4,
+            "p95": 122.5,
+            "p99": 168.4,
+            "max": 1263.5,
+            "mean": 92.732
+          },
+          "Rego (query only)": {
+            "p50": 1094.9,
+            "p95": 1265.5,
+            "p99": 1552.8,
+            "max": 12871.5,
+            "mean": 1128.9088
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      },
+      "S4": {
+        "policy_loc": {
+          "AGSL": 1,
+          "Cedar": 3,
+          "Rego": 7
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 6.9,
+            "p95": 9.9,
+            "p99": 11.5,
+            "max": 4095.3,
+            "mean": 7.5791
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 57.1,
+            "p95": 67.4,
+            "p99": 84.8,
+            "max": 698.3,
+            "mean": 56.4361
+          },
+          "Cedar (per-call parse)": {
+            "p50": 149.2,
+            "p95": 185.8,
+            "p99": 227.8,
+            "max": 1099.7,
+            "mean": 153.0774
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 77.0,
+            "p95": 111.7,
+            "p99": 131.6,
+            "max": 1982.0,
+            "mean": 84.9957
+          },
+          "Rego (query only)": {
+            "p50": 746.8,
+            "p95": 835.4,
+            "p99": 947.4,
+            "max": 6838.2,
+            "mean": 762.1806
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      }
+    },
+    {
+      "S1": {
+        "policy_loc": {
+          "AGSL": 2,
+          "Cedar": 3,
+          "Rego": 11
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 9.6,
+            "p95": 14.2,
+            "p99": 21.0,
+            "max": 2087.4,
+            "mean": 10.0013
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 63.1,
+            "p95": 89.4,
+            "p99": 157.0,
+            "max": 968.7,
+            "mean": 65.1456
+          },
+          "Cedar (per-call parse)": {
+            "p50": 149.3,
+            "p95": 196.4,
+            "p99": 265.9,
+            "max": 5450.2,
+            "mean": 151.2926
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 76.7,
+            "p95": 114.5,
+            "p99": 165.8,
+            "max": 6664.4,
+            "mean": 84.807
+          },
+          "Rego (query only)": {
+            "p50": 723.0,
+            "p95": 893.9,
+            "p99": 1080.4,
+            "max": 10173.5,
+            "mean": 754.2619
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "deny": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "deny": 10000
+          },
+          "Cedar (per-call parse)": {
+            "deny": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "deny": 10000
+          },
+          "Rego (query only)": {
+            "deny": 10000
+          }
+        }
+      },
+      "S2": {
+        "policy_loc": {
+          "AGSL": 2,
+          "Cedar": 3,
+          "Rego": 13
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 9.9,
+            "p95": 13.9,
+            "p99": 18.6,
+            "max": 1957.3,
+            "mean": 10.14
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 64.9,
+            "p95": 78.0,
+            "p99": 101.3,
+            "max": 1306.8,
+            "mean": 64.1236
+          },
+          "Cedar (per-call parse)": {
+            "p50": 169.9,
+            "p95": 208.7,
+            "p99": 256.3,
+            "max": 2534.7,
+            "mean": 171.9616
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 81.0,
+            "p95": 118.8,
+            "p99": 151.8,
+            "max": 2470.3,
+            "mean": 90.0811
+          },
+          "Rego (query only)": {
+            "p50": 886.5,
+            "p95": 993.1,
+            "p99": 1139.0,
+            "max": 9711.3,
+            "mean": 905.8369
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      },
+      "S3": {
+        "policy_loc": {
+          "AGSL": 3,
+          "Cedar": 10,
+          "Rego": 23
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 8.4,
+            "p95": 11.9,
+            "p99": 19.3,
+            "max": 8151.6,
+            "mean": 9.3508
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 63.5,
+            "p95": 83.3,
+            "p99": 125.8,
+            "max": 4255.2,
+            "mean": 64.6127
+          },
+          "Cedar (per-call parse)": {
+            "p50": 230.1,
+            "p95": 292.2,
+            "p99": 421.1,
+            "max": 15777.1,
+            "mean": 236.3478
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 89.1,
+            "p95": 130.3,
+            "p99": 196.7,
+            "max": 6588.4,
+            "mean": 100.2933
+          },
+          "Rego (query only)": {
+            "p50": 1162.5,
+            "p95": 1374.1,
+            "p99": 1884.2,
+            "max": 9447.3,
+            "mean": 1206.1396
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      },
+      "S4": {
+        "policy_loc": {
+          "AGSL": 1,
+          "Cedar": 3,
+          "Rego": 7
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 7.5,
+            "p95": 10.8,
+            "p99": 12.9,
+            "max": 451.2,
+            "mean": 7.798
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 60.9,
+            "p95": 72.9,
+            "p99": 93.0,
+            "max": 1008.7,
+            "mean": 60.4271
+          },
+          "Cedar (per-call parse)": {
+            "p50": 161.5,
+            "p95": 199.9,
+            "p99": 239.6,
+            "max": 1941.4,
+            "mean": 163.1282
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 80.8,
+            "p95": 118.8,
+            "p99": 139.5,
+            "max": 4125.8,
+            "mean": 89.5696
+          },
+          "Rego (query only)": {
+            "p50": 790.6,
+            "p95": 894.5,
+            "p99": 1025.1,
+            "max": 13079.0,
+            "mean": 809.0732
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      }
+    },
+    {
+      "S1": {
+        "policy_loc": {
+          "AGSL": 2,
+          "Cedar": 3,
+          "Rego": 11
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 11.3,
+            "p95": 19.9,
+            "p99": 27.7,
+            "max": 361.4,
+            "mean": 11.185
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 68.4,
+            "p95": 127.4,
+            "p99": 192.9,
+            "max": 16886.4,
+            "mean": 76.9075
+          },
+          "Cedar (per-call parse)": {
+            "p50": 163.6,
+            "p95": 268.9,
+            "p99": 357.2,
+            "max": 26443.6,
+            "mean": 173.6589
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 92.4,
+            "p95": 158.6,
+            "p99": 240.1,
+            "max": 9718.2,
+            "mean": 96.4425
+          },
+          "Rego (query only)": {
+            "p50": 772.2,
+            "p95": 1249.2,
+            "p99": 1614.2,
+            "max": 61972.4,
+            "mean": 891.4877
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "deny": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "deny": 10000
+          },
+          "Cedar (per-call parse)": {
+            "deny": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "deny": 10000
+          },
+          "Rego (query only)": {
+            "deny": 10000
+          }
+        }
+      },
+      "S2": {
+        "policy_loc": {
+          "AGSL": 2,
+          "Cedar": 3,
+          "Rego": 13
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 10.5,
+            "p95": 15.2,
+            "p99": 24.1,
+            "max": 2942.5,
+            "mean": 10.9386
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 67.1,
+            "p95": 86.9,
+            "p99": 127.7,
+            "max": 2283.5,
+            "mean": 67.8535
+          },
+          "Cedar (per-call parse)": {
+            "p50": 180.7,
+            "p95": 229.7,
+            "p99": 312.1,
+            "max": 10821.9,
+            "mean": 183.8955
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 86.7,
+            "p95": 126.9,
+            "p99": 177.7,
+            "max": 5223.5,
+            "mean": 95.0682
+          },
+          "Rego (query only)": {
+            "p50": 925.7,
+            "p95": 1122.0,
+            "p99": 1429.3,
+            "max": 10388.8,
+            "mean": 961.8893
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      },
+      "S3": {
+        "policy_loc": {
+          "AGSL": 3,
+          "Cedar": 10,
+          "Rego": 23
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 8.7,
+            "p95": 12.5,
+            "p99": 18.9,
+            "max": 197.5,
+            "mean": 8.6474
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 64.9,
+            "p95": 89.1,
+            "p99": 115.8,
+            "max": 910.2,
+            "mean": 65.7775
+          },
+          "Cedar (per-call parse)": {
+            "p50": 237.7,
+            "p95": 298.9,
+            "p99": 376.4,
+            "max": 2079.5,
+            "mean": 238.529
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 93.3,
+            "p95": 136.1,
+            "p99": 183.2,
+            "max": 1765.9,
+            "mean": 100.5989
+          },
+          "Rego (query only)": {
+            "p50": 1183.2,
+            "p95": 1420.3,
+            "p99": 1608.9,
+            "max": 9463.3,
+            "mean": 1227.4159
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      },
+      "S4": {
+        "policy_loc": {
+          "AGSL": 1,
+          "Cedar": 3,
+          "Rego": 7
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 7.6,
+            "p95": 11.5,
+            "p99": 17.2,
+            "max": 2057.2,
+            "mean": 8.1276
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 62.0,
+            "p95": 82.0,
+            "p99": 114.0,
+            "max": 6012.5,
+            "mean": 63.2766
+          },
+          "Cedar (per-call parse)": {
+            "p50": 170.8,
+            "p95": 221.6,
+            "p99": 288.1,
+            "max": 12931.2,
+            "mean": 171.8458
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 85.8,
+            "p95": 128.3,
+            "p99": 178.6,
+            "max": 6048.3,
+            "mean": 94.8814
+          },
+          "Rego (query only)": {
+            "p50": 807.4,
+            "p95": 995.9,
+            "p99": 1239.0,
+            "max": 8370.8,
+            "mean": 843.5327
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      }
+    },
+    {
+      "S1": {
+        "policy_loc": {
+          "AGSL": 2,
+          "Cedar": 3,
+          "Rego": 11
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 10.1,
+            "p95": 14.9,
+            "p99": 18.1,
+            "max": 381.4,
+            "mean": 10.3428
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 67.5,
+            "p95": 87.1,
+            "p99": 179.2,
+            "max": 1972.8,
+            "mean": 69.3708
+          },
+          "Cedar (per-call parse)": {
+            "p50": 154.3,
+            "p95": 195.6,
+            "p99": 248.2,
+            "max": 3979.4,
+            "mean": 156.8069
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 78.3,
+            "p95": 116.3,
+            "p99": 157.9,
+            "max": 1391.2,
+            "mean": 86.1115
+          },
+          "Rego (query only)": {
+            "p50": 781.0,
+            "p95": 891.4,
+            "p99": 987.8,
+            "max": 2985.3,
+            "mean": 797.5014
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "deny": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "deny": 10000
+          },
+          "Cedar (per-call parse)": {
+            "deny": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "deny": 10000
+          },
+          "Rego (query only)": {
+            "deny": 10000
+          }
+        }
+      },
+      "S2": {
+        "policy_loc": {
+          "AGSL": 2,
+          "Cedar": 3,
+          "Rego": 13
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 10.8,
+            "p95": 15.6,
+            "p99": 23.2,
+            "max": 799.5,
+            "mean": 10.9916
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 69.1,
+            "p95": 89.9,
+            "p99": 129.2,
+            "max": 456.0,
+            "mean": 69.6288
+          },
+          "Cedar (per-call parse)": {
+            "p50": 186.2,
+            "p95": 237.7,
+            "p99": 324.8,
+            "max": 41989.2,
+            "mean": 192.6642
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 88.9,
+            "p95": 132.4,
+            "p99": 189.3,
+            "max": 2302.0,
+            "mean": 97.5765
+          },
+          "Rego (query only)": {
+            "p50": 945.8,
+            "p95": 1150.7,
+            "p99": 1438.1,
+            "max": 7795.9,
+            "mean": 984.5713
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      },
+      "S3": {
+        "policy_loc": {
+          "AGSL": 3,
+          "Cedar": 10,
+          "Rego": 23
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 8.5,
+            "p95": 11.9,
+            "p99": 16.0,
+            "max": 144.3,
+            "mean": 8.4245
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 64.6,
+            "p95": 79.3,
+            "p99": 102.8,
+            "max": 2422.5,
+            "mean": 64.3181
+          },
+          "Cedar (per-call parse)": {
+            "p50": 235.7,
+            "p95": 286.3,
+            "p99": 346.8,
+            "max": 4652.2,
+            "mean": 236.7182
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 90.4,
+            "p95": 131.0,
+            "p99": 164.9,
+            "max": 1105.4,
+            "mean": 98.7398
+          },
+          "Rego (query only)": {
+            "p50": 1187.1,
+            "p95": 1343.1,
+            "p99": 1549.0,
+            "max": 9247.8,
+            "mean": 1219.3294
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      },
+      "S4": {
+        "policy_loc": {
+          "AGSL": 1,
+          "Cedar": 3,
+          "Rego": 7
+        },
+        "latencies_us": {
+          "AGSL (engine.check)": {
+            "p50": 8.7,
+            "p95": 13.7,
+            "p99": 20.4,
+            "max": 2025.2,
+            "mean": 9.0993
+          },
+          "AGSL (handler.on_send)": {
+            "p50": 67.4,
+            "p95": 98.0,
+            "p99": 137.4,
+            "max": 6839.8,
+            "mean": 71.98
+          },
+          "Cedar (per-call parse)": {
+            "p50": 182.4,
+            "p95": 261.4,
+            "p99": 356.1,
+            "max": 16303.6,
+            "mean": 192.8654
+          },
+          "Cedar (pre-parsed)": {
+            "p50": 98.9,
+            "p95": 151.1,
+            "p99": 211.5,
+            "max": 4974.1,
+            "mean": 104.2072
+          },
+          "Rego (query only)": {
+            "p50": 895.7,
+            "p95": 1159.4,
+            "p99": 1573.9,
+            "max": 29238.6,
+            "mean": 941.6293
+          }
+        },
+        "decisions": {
+          "AGSL (engine.check)": {
+            "allow": 10000
+          },
+          "AGSL (handler.on_send)": {
+            "allow": 10000
+          },
+          "Cedar (per-call parse)": {
+            "allow": 10000
+          },
+          "Cedar (pre-parsed)": {
+            "allow": 10000
+          },
+          "Rego (query only)": {
+            "allow": 10000
+          }
+        }
+      }
+    }
+  ]
+}

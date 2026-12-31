@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "data_source": "synthetic",
+    "schema_version": "v2.1"
+  },
+  "total_attempts": 1583,
+  "s1_attempts": 88,
+  "s2_attempts": 1443,
+  "s3_attempts": 32,
+  "s4_attempts": 10,
+  "s5_attempts": 10,
+  "disagreements": [],
+  "disagreement_count": 0
+}

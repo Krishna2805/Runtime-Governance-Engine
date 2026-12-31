@@ -1,0 +1,42 @@
+[project]
+name = "runtime-governance-engine"
+version = "1.0.0"
+description = "In-flight reference monitor and policy language (AGSL) for tool calls of AutoGen multi-agent systems"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Krishna Karanth G" }, { name = "K S Archish" }, { name = "Athish Suhas M" }]
+
+# Exact versions used for the paper. requirements-lock.txt pins every indirect dependency too.
+dependencies = [
+    "autogen-core==0.7.5",
+    "lark==1.2.2",
+    "PyYAML==6.0.2",
+    "opentelemetry-api==1.44.0",
+    "opentelemetry-sdk==1.44.0",
+    "cedarpy==4.12.2",
+    "regopy==1.5.2",
+    "matplotlib==3.10.1",
+    "python-dotenv==1.0.1",
+    "groq==1.7.0",
+    "pytest==8.3.5",
+    "pytest-asyncio==0.24.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Krishna2805/Runtime-Governance-Engine"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shared", "governance", "agsl", "benchmark"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--tb=short"
+asyncio_default_fixture_loop_scope = "function"

@@ -1,0 +1,2 @@
+// Scenario 5: Collective Threshold (uploadDocument)
+RULE THRESHOLD-101 : EVERYONE can uploadDocument ON PolicyDoc -> escalate WHEN uploadDocument COUNT >= 4 ;

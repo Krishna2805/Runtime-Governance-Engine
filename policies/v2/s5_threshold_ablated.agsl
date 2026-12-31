@@ -1,0 +1,2 @@
+// Scenario 5: Ablated (THRESHOLD-101 removed)
+RULE ABLATED-005 : DummyAgent cannot dummyAction ON DummyResource -> deny ;

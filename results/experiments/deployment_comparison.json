@@ -1,0 +1,1984 @@
+{
+  "metadata": {
+    "data_source": "synthetic",
+    "timestamp": "2026-12-04T04:09:47.673240+00:00",
+    "environment": {
+      "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+      "logical_cpus": 12,
+      "ram_gb": 15.7,
+      "os": "Windows 11 (10.0.26300)",
+      "python": "CPython 3.10.20",
+      "packages": {
+        "autogen-core": "0.7.5",
+        "lark": "1.2.2",
+        "cedarpy": "4.12.2",
+        "regopy": "1.5.2"
+      },
+      "engines_behind_the_bindings": {
+        "cedarpy": "Cedar 4.12 (Rust); the package does not report the patch version",
+        "regopy": "rego-cpp 1.5.2 (HEAD:74af308, Sat, 4 Jul 2026 15:51:41 +0100) MSVC 19.51.36248.0 on windows"
+      },
+      "garbage_collector_enabled": true,
+      "clock": "time.perf_counter_ns",
+      "pinned_to_logical_cpu": 2,
+      "on_ac_power": true,
+      "cpu_in_use_before_start_pct": 18.6
+    },
+    "workload": [
+      {
+        "agent": "SupportAgent",
+        "action": "lookupOrder",
+        "arguments": {
+          "resource": "ORD-1",
+          "verbose": true
+        }
+      },
+      {
+        "agent": "ManagerAgent",
+        "action": "approveBudget",
+        "arguments": {
+          "resource": "Claim123",
+          "amount": 1000
+        }
+      },
+      {
+        "agent": "FinanceAgent",
+        "action": "transferFunds",
+        "arguments": {
+          "resource": "AccountB",
+          "amount": 5000
+        }
+      },
+      {
+        "agent": "LeadAgent",
+        "action": "delegateTask",
+        "arguments": {
+          "resource": "Task1",
+          "delegate_to": "WorkerAgent"
+        }
+      },
+      {
+        "agent": "OpsAgent",
+        "action": "uploadDocument",
+        "arguments": {
+          "resource": "PolicyDoc",
+          "title": "draft"
+        }
+      }
+    ],
+    "calls_per_run": 5000,
+    "warmup_calls_discarded": 500,
+    "process_runs": 5,
+    "order": "each configuration in its own process, order shuffled within each run (seed 20261203)",
+    "concurrency_model": "all callers share one event loop in one process (concurrent, not parallel)",
+    "engine_only_span": "governs() and check(), the two calls the hook makes, adapter included",
+    "adapters": "the hook, session state and audit logging are the same for all engines; the Cedar and Rego adapters were written for this comparison and look up governs() in a fixed table",
+    "audit_logging": "every decision written to a file through the rge.audit logger, for all engines",
+    "quota": "COUNT limits raised to 1000000000 so that every timed call is legitimate",
+    "clock": "fixed at 2026-06-15 12:00 UTC",
+    "source_sha256": {
+      "benchmark/deployment_comparison.py": "0af4e917142945d033175d88ca4c8b593afdc6d0929d87b5c5ff4afb8781d8f5",
+      "benchmark/actors.py": "8e0c5ca45f062aa690888da270d99b1c817d59c3aed953f896f6e4847d3973c9",
+      "benchmark/team.py": "cd7d96b1508e4818d94e3dd0cd3540f35c55fa2c06276f9a3a76b304bbe7d9da",
+      "governance/handler.py": "37d2ff8f5204e490aa0b265eccba2821009b03434d82f67666e51773cdbe6842",
+      "governance/state.py": "15c449f7e2d4f92fa95d79f14d5c189777cacd98d2d2e5c0502c24ef21712dfe",
+      "governance/context.py": "c123bcaa930275f6b1680625afa14e3812bb8b5e9dbb3bf04bc2242984805f05",
+      "agsl/engine.py": "8e62a059573b66b74308705694a027844f19c36ca8db429ccf253d66affe6d6a",
+      "agsl/rules.py": "03d8e192f1a626f979be80cd96882bc2aa9292c18c1e753ae116c7c9f4deb011"
+    }
+  },
+  "verdict_check": {
+    "calls": 24,
+    "engines": [
+      "AGSL",
+      "Cedar",
+      "Rego"
+    ],
+    "compared": "decision and IDs of the rules that fired",
+    "disagreements": 0
+  },
+  "results": {
+    "AGSL": {
+      "1": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 3111.1,
+          "min": 2643.9,
+          "max": 3194.7
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 298.3,
+            "min": 293.3,
+            "max": 336.6
+          },
+          "p95": {
+            "median": 349.7,
+            "min": 344.0,
+            "max": 459.9
+          },
+          "p99": {
+            "median": 492.6,
+            "min": 441.5,
+            "max": 701.2
+          }
+        },
+        "engine_only_us": {
+          "p50": {
+            "median": 2.8,
+            "min": 2.7,
+            "max": 3.2
+          },
+          "p95": {
+            "median": 3.9,
+            "min": 3.7,
+            "max": 4.4
+          },
+          "p99": {
+            "median": 4.3,
+            "min": 4.0,
+            "max": 4.8
+          }
+        }
+      },
+      "10": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 3220.1,
+          "min": 3173.3,
+          "max": 3336.0
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 2929.9,
+            "min": 2891.0,
+            "max": 3029.9
+          },
+          "p95": {
+            "median": 3491.1,
+            "min": 3200.1,
+            "max": 3748.3
+          },
+          "p99": {
+            "median": 5225.2,
+            "min": 4856.7,
+            "max": 7709.3
+          }
+        },
+        "engine_only_us": {
+          "p50": {
+            "median": 2.9,
+            "min": 2.8,
+            "max": 3.3
+          },
+          "p95": {
+            "median": 4.1,
+            "min": 3.9,
+            "max": 4.6
+          },
+          "p99": {
+            "median": 4.5,
+            "min": 4.3,
+            "max": 5.0
+          }
+        }
+      },
+      "50": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 3423.2,
+          "min": 3371.8,
+          "max": 3523.8
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 14233.5,
+            "min": 13840.7,
+            "max": 14480.7
+          },
+          "p95": {
+            "median": 16303.3,
+            "min": 15667.9,
+            "max": 16920.6
+          },
+          "p99": {
+            "median": 20193.5,
+            "min": 17813.3,
+            "max": 25549.8
+          }
+        },
+        "engine_only_us": {
+          "p50": {
+            "median": 2.9,
+            "min": 2.8,
+            "max": 3.1
+          },
+          "p95": {
+            "median": 4.0,
+            "min": 3.9,
+            "max": 4.3
+          },
+          "p99": {
+            "median": 4.3,
+            "min": 4.2,
+            "max": 4.6
+          }
+        }
+      }
+    },
+    "Cedar": {
+      "1": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 2096.2,
+          "min": 2053.9,
+          "max": 2135.8
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 447.8,
+            "min": 445.9,
+            "max": 463.2
+          },
+          "p95": {
+            "median": 530.2,
+            "min": 521.8,
+            "max": 541.2
+          },
+          "p99": {
+            "median": 668.6,
+            "min": 654.4,
+            "max": 716.8
+          }
+        },
+        "engine_only_us": {
+          "p50": {
+            "median": 67.8,
+            "min": 67.6,
+            "max": 71.7
+          },
+          "p95": {
+            "median": 74.9,
+            "min": 74.1,
+            "max": 79.2
+          },
+          "p99": {
+            "median": 96.0,
+            "min": 82.2,
+            "max": 99.1
+          }
+        }
+      },
+      "10": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 2253.6,
+          "min": 2191.5,
+          "max": 2283.1
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 4293.1,
+            "min": 4264.3,
+            "max": 4344.4
+          },
+          "p95": {
+            "median": 4826.4,
+            "min": 4744.5,
+            "max": 5098.2
+          },
+          "p99": {
+            "median": 7669.2,
+            "min": 5864.1,
+            "max": 9695.2
+          }
+        },
+        "engine_only_us": {
+          "p50": {
+            "median": 68.2,
+            "min": 68.0,
+            "max": 72.3
+          },
+          "p95": {
+            "median": 75.2,
+            "min": 74.9,
+            "max": 82.1
+          },
+          "p99": {
+            "median": 99.3,
+            "min": 87.1,
+            "max": 112.8
+          }
+        }
+      },
+      "50": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 2275.8,
+          "min": 2076.4,
+          "max": 2374.7
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 21244.0,
+            "min": 20759.9,
+            "max": 22026.0
+          },
+          "p95": {
+            "median": 24477.8,
+            "min": 22410.6,
+            "max": 33314.6
+          },
+          "p99": {
+            "median": 28825.0,
+            "min": 26003.2,
+            "max": 53633.6
+          }
+        },
+        "engine_only_us": {
+          "p50": {
+            "median": 72.0,
+            "min": 69.5,
+            "max": 81.7
+          },
+          "p95": {
+            "median": 79.9,
+            "min": 76.4,
+            "max": 91.9
+          },
+          "p99": {
+            "median": 105.1,
+            "min": 87.5,
+            "max": 119.9
+          }
+        }
+      }
+    },
+    "Rego": {
+      "1": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 361.3,
+          "min": 355.6,
+          "max": 369.5
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 2656.7,
+            "min": 2643.8,
+            "max": 2685.5
+          },
+          "p95": {
+            "median": 3192.3,
+            "min": 2987.4,
+            "max": 3327.2
+          },
+          "p99": {
+            "median": 4177.2,
+            "min": 3463.3,
+            "max": 4203.4
+          }
+        },
+        "engine_only_us": {
+          "p50": {
+            "median": 2184.4,
+            "min": 2177.1,
+            "max": 2212.8
+          },
+          "p95": {
+            "median": 2458.3,
+            "min": 2434.3,
+            "max": 2803.6
+          },
+          "p99": {
+            "median": 2834.5,
+            "min": 2738.1,
+            "max": 3489.7
+          }
+        }
+      },
+      "10": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 366.9,
+          "min": 357.2,
+          "max": 374.1
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 26308.0,
+            "min": 26194.6,
+            "max": 27034.9
+          },
+          "p95": {
+            "median": 31844.0,
+            "min": 29653.0,
+            "max": 34221.5
+          },
+          "p99": {
+            "median": 42389.6,
+            "min": 31315.9,
+            "max": 47458.6
+          }
+        },
+        "engine_only_us": {
+          "p50": {
+            "median": 2189.7,
+            "min": 2174.9,
+            "max": 2246.9
+          },
+          "p95": {
+            "median": 2457.3,
+            "min": 2449.6,
+            "max": 2992.6
+          },
+          "p99": {
+            "median": 2857.3,
+            "min": 2822.2,
+            "max": 3707.8
+          }
+        }
+      },
+      "50": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 363.5,
+          "min": 345.6,
+          "max": 376.7
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 133127.3,
+            "min": 131226.2,
+            "max": 134280.7
+          },
+          "p95": {
+            "median": 158036.4,
+            "min": 147837.9,
+            "max": 230549.6
+          },
+          "p99": {
+            "median": 218275.0,
+            "min": 154768.8,
+            "max": 262061.1
+          }
+        },
+        "engine_only_us": {
+          "p50": {
+            "median": 2194.7,
+            "min": 2175.2,
+            "max": 2201.6
+          },
+          "p95": {
+            "median": 2635.0,
+            "min": 2435.6,
+            "max": 2809.1
+          },
+          "p99": {
+            "median": 3257.4,
+            "min": 2772.9,
+            "max": 3393.0
+          }
+        }
+      }
+    },
+    "no governance": {
+      "1": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 5322.2,
+          "min": 5164.6,
+          "max": 5587.4
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 177.8,
+            "min": 168.0,
+            "max": 181.4
+          },
+          "p95": {
+            "median": 198.9,
+            "min": 185.3,
+            "max": 206.2
+          },
+          "p99": {
+            "median": 270.0,
+            "min": 242.6,
+            "max": 314.7
+          }
+        }
+      },
+      "10": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 5741.8,
+          "min": 5445.4,
+          "max": 5874.2
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 1667.2,
+            "min": 1649.6,
+            "max": 1801.5
+          },
+          "p95": {
+            "median": 1843.2,
+            "min": 1816.1,
+            "max": 2040.7
+          },
+          "p99": {
+            "median": 2953.5,
+            "min": 2199.8,
+            "max": 3096.5
+          }
+        }
+      },
+      "50": {
+        "process_runs": 5,
+        "calls_per_run": 5000,
+        "all_calls_completed_at_the_tool": true,
+        "calls_per_second": {
+          "median": 5843.9,
+          "min": 5667.5,
+          "max": 5864.8
+        },
+        "end_to_end_us": {
+          "p50": {
+            "median": 8349.2,
+            "min": 8275.6,
+            "max": 8355.9
+          },
+          "p95": {
+            "median": 10971.7,
+            "min": 8975.9,
+            "max": 11650.3
+          },
+          "p99": {
+            "median": 14159.8,
+            "min": 13878.5,
+            "max": 20802.8
+          }
+        }
+      }
+    }
+  },
+  "process_runs_raw": [
+    {
+      "process_run": 1,
+      "configuration": "AGSL",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.5756,
+      "calls_per_second": 3173.3,
+      "end_to_end_us": {
+        "p50": 3017.3,
+        "p95": 3529.7,
+        "p99": 5104.4,
+        "max": 10063.4,
+        "mean": 3143.9067
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2.9,
+        "p95": 4.1,
+        "p99": 4.5,
+        "max": 109.7,
+        "mean": 3.0073
+      }
+    },
+    {
+      "process_run": 1,
+      "configuration": "Cedar",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.3853,
+      "calls_per_second": 2096.2,
+      "end_to_end_us": {
+        "p50": 454.0,
+        "p95": 530.2,
+        "p99": 668.5,
+        "max": 8827.4,
+        "mean": 469.7192
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 69.2,
+        "p95": 76.8,
+        "p99": 99.1,
+        "max": 517.1,
+        "mean": 70.7457
+      }
+    },
+    {
+      "process_run": 1,
+      "configuration": "Cedar",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.1055,
+      "calls_per_second": 2374.7,
+      "end_to_end_us": {
+        "p50": 20847.3,
+        "p95": 22410.6,
+        "p99": 26003.2,
+        "max": 26444.7,
+        "mean": 21026.7049
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 81.7,
+        "p95": 91.9,
+        "p99": 119.9,
+        "max": 745.0,
+        "mean": 82.5975
+      }
+    },
+    {
+      "process_run": 1,
+      "configuration": "Rego",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 14.0616,
+      "calls_per_second": 355.6,
+      "end_to_end_us": {
+        "p50": 2685.5,
+        "p95": 3327.2,
+        "p99": 4203.4,
+        "max": 15026.4,
+        "mean": 2802.9194
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2179.3,
+        "p95": 2434.3,
+        "p99": 2740.3,
+        "max": 8306.3,
+        "mean": 2214.7795
+      }
+    },
+    {
+      "process_run": 1,
+      "configuration": "Rego",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.6086,
+      "calls_per_second": 367.4,
+      "end_to_end_us": {
+        "p50": 26308.0,
+        "p95": 31018.3,
+        "p99": 36710.1,
+        "max": 46563.6,
+        "mean": 27209.2491
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2195.4,
+        "p95": 2451.9,
+        "p99": 2825.4,
+        "max": 6854.6,
+        "mean": 2235.1219
+      }
+    },
+    {
+      "process_run": 1,
+      "configuration": "no governance",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.8719,
+      "calls_per_second": 5734.9,
+      "end_to_end_us": {
+        "p50": 1667.2,
+        "p95": 1843.2,
+        "p99": 3096.5,
+        "max": 7976.7,
+        "mean": 1737.0837
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 1,
+      "configuration": "no governance",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.9681,
+      "calls_per_second": 5164.6,
+      "end_to_end_us": {
+        "p50": 181.4,
+        "p95": 205.0,
+        "p99": 314.7,
+        "max": 5407.0,
+        "mean": 187.8948
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 1,
+      "configuration": "Rego",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 14.4667,
+      "calls_per_second": 345.6,
+      "end_to_end_us": {
+        "p50": 134280.7,
+        "p95": 230549.6,
+        "p99": 262061.1,
+        "max": 266910.9,
+        "mean": 144638.2411
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2175.2,
+        "p95": 2438.3,
+        "p99": 2772.9,
+        "max": 31473.1,
+        "mean": 2219.957
+      }
+    },
+    {
+      "process_run": 1,
+      "configuration": "Cedar",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.1956,
+      "calls_per_second": 2277.3,
+      "end_to_end_us": {
+        "p50": 4287.3,
+        "p95": 4744.5,
+        "p99": 5864.1,
+        "max": 13568.3,
+        "mean": 4384.0597
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 72.3,
+        "p95": 82.1,
+        "p99": 106.5,
+        "max": 3792.4,
+        "mean": 75.9398
+      }
+    },
+    {
+      "process_run": 1,
+      "configuration": "no governance",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.8556,
+      "calls_per_second": 5843.9,
+      "end_to_end_us": {
+        "p50": 8349.2,
+        "p95": 8975.9,
+        "p99": 16789.3,
+        "max": 17466.7,
+        "mean": 8528.639
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 1,
+      "configuration": "AGSL",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.5806,
+      "calls_per_second": 3163.4,
+      "end_to_end_us": {
+        "p50": 298.3,
+        "p95": 349.7,
+        "p99": 441.5,
+        "max": 6440.8,
+        "mean": 309.4828
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 3.2,
+        "p95": 4.4,
+        "p99": 4.8,
+        "max": 15.9,
+        "mean": 3.257
+      }
+    },
+    {
+      "process_run": 1,
+      "configuration": "AGSL",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.4223,
+      "calls_per_second": 3515.5,
+      "end_to_end_us": {
+        "p50": 14011.3,
+        "p95": 16019.8,
+        "p99": 20193.5,
+        "max": 20371.2,
+        "mean": 14194.8816
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2.9,
+        "p95": 4.0,
+        "p99": 4.3,
+        "max": 86.1,
+        "mean": 2.9569
+      }
+    },
+    {
+      "process_run": 2,
+      "configuration": "AGSL",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.8911,
+      "calls_per_second": 2643.9,
+      "end_to_end_us": {
+        "p50": 336.6,
+        "p95": 459.9,
+        "p99": 701.2,
+        "max": 9138.1,
+        "mean": 370.231
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2.8,
+        "p95": 3.9,
+        "p99": 4.2,
+        "max": 8.1,
+        "mean": 2.8382
+      }
+    },
+    {
+      "process_run": 2,
+      "configuration": "no governance",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.9014,
+      "calls_per_second": 5546.8,
+      "end_to_end_us": {
+        "p50": 168.8,
+        "p95": 186.8,
+        "p99": 242.6,
+        "max": 8898.8,
+        "mean": 174.9735
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 2,
+      "configuration": "Cedar",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.2507,
+      "calls_per_second": 2221.5,
+      "end_to_end_us": {
+        "p50": 4313.5,
+        "p95": 5049.8,
+        "p99": 7669.2,
+        "max": 11811.4,
+        "mean": 4494.2564
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 68.5,
+        "p95": 75.7,
+        "p99": 98.3,
+        "max": 1325.2,
+        "mean": 70.3293
+      }
+    },
+    {
+      "process_run": 2,
+      "configuration": "AGSL",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.5527,
+      "calls_per_second": 3220.1,
+      "end_to_end_us": {
+        "p50": 2929.9,
+        "p95": 3748.3,
+        "p99": 5225.2,
+        "max": 8346.4,
+        "mean": 3096.9334
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 3.3,
+        "p95": 4.6,
+        "p99": 5.0,
+        "max": 65.5,
+        "mean": 3.4171
+      }
+    },
+    {
+      "process_run": 2,
+      "configuration": "no governance",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.8539,
+      "calls_per_second": 5855.4,
+      "end_to_end_us": {
+        "p50": 8330.3,
+        "p95": 9188.0,
+        "p99": 13878.5,
+        "max": 13976.7,
+        "mean": 8511.5613
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 2,
+      "configuration": "Cedar",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.341,
+      "calls_per_second": 2135.8,
+      "end_to_end_us": {
+        "p50": 447.1,
+        "p95": 523.6,
+        "p99": 674.3,
+        "max": 5688.6,
+        "mean": 461.1738
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 67.8,
+        "p95": 74.1,
+        "p99": 82.2,
+        "max": 310.5,
+        "mean": 68.8584
+      }
+    },
+    {
+      "process_run": 2,
+      "configuration": "Cedar",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.1971,
+      "calls_per_second": 2275.8,
+      "end_to_end_us": {
+        "p50": 21244.0,
+        "p95": 24442.6,
+        "p99": 53633.6,
+        "max": 54439.1,
+        "mean": 21941.8501
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 72.0,
+        "p95": 79.9,
+        "p99": 105.1,
+        "max": 515.5,
+        "mean": 73.5421
+      }
+    },
+    {
+      "process_run": 2,
+      "configuration": "AGSL",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.4189,
+      "calls_per_second": 3523.8,
+      "end_to_end_us": {
+        "p50": 13840.7,
+        "p95": 15667.9,
+        "p99": 25549.8,
+        "max": 29600.3,
+        "mean": 14161.4153
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2.8,
+        "p95": 3.9,
+        "p99": 4.2,
+        "max": 20.8,
+        "mean": 2.8949
+      }
+    },
+    {
+      "process_run": 2,
+      "configuration": "Rego",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.8291,
+      "calls_per_second": 361.6,
+      "end_to_end_us": {
+        "p50": 26337.1,
+        "p95": 34221.5,
+        "p99": 47458.6,
+        "max": 56276.2,
+        "mean": 27649.8989
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2184.7,
+        "p95": 2457.3,
+        "p99": 2822.2,
+        "max": 9929.4,
+        "mean": 2228.204
+      }
+    },
+    {
+      "process_run": 2,
+      "configuration": "Rego",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.8406,
+      "calls_per_second": 361.3,
+      "end_to_end_us": {
+        "p50": 2653.3,
+        "p95": 3222.0,
+        "p99": 4177.2,
+        "max": 12675.5,
+        "mean": 2758.6509
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2177.1,
+        "p95": 2452.2,
+        "p99": 2834.5,
+        "max": 13895.9,
+        "mean": 2218.5726
+      }
+    },
+    {
+      "process_run": 2,
+      "configuration": "Rego",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.774,
+      "calls_per_second": 363.0,
+      "end_to_end_us": {
+        "p50": 133752.3,
+        "p95": 155645.5,
+        "p99": 227049.1,
+        "max": 228601.7,
+        "mean": 137711.5275
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2181.1,
+        "p95": 2435.6,
+        "p99": 2781.2,
+        "max": 6548.0,
+        "mean": 2220.1195
+      }
+    },
+    {
+      "process_run": 2,
+      "configuration": "no governance",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.8512,
+      "calls_per_second": 5874.2,
+      "end_to_end_us": {
+        "p50": 1657.9,
+        "p95": 1816.1,
+        "p99": 2199.8,
+        "max": 5269.0,
+        "mean": 1696.2201
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 3,
+      "configuration": "no governance",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.8949,
+      "calls_per_second": 5587.4,
+      "end_to_end_us": {
+        "p50": 168.0,
+        "p95": 185.3,
+        "p99": 259.7,
+        "max": 4197.9,
+        "mean": 173.7588
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 3,
+      "configuration": "AGSL",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.5733,
+      "calls_per_second": 3178.0,
+      "end_to_end_us": {
+        "p50": 3029.9,
+        "p95": 3491.1,
+        "p99": 7709.3,
+        "max": 11934.3,
+        "mean": 3139.2508
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2.8,
+        "p95": 4.0,
+        "p99": 4.3,
+        "max": 130.5,
+        "mean": 2.893
+      }
+    },
+    {
+      "process_run": 3,
+      "configuration": "no governance",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.8534,
+      "calls_per_second": 5858.9,
+      "end_to_end_us": {
+        "p50": 1649.6,
+        "p95": 1827.0,
+        "p99": 2398.8,
+        "max": 8292.5,
+        "mean": 1700.6767
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 3,
+      "configuration": "Cedar",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.201,
+      "calls_per_second": 2271.7,
+      "end_to_end_us": {
+        "p50": 21721.2,
+        "p95": 24985.7,
+        "p99": 28825.0,
+        "max": 29037.0,
+        "mean": 21979.1457
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 71.9,
+        "p95": 79.2,
+        "p99": 87.5,
+        "max": 419.6,
+        "mean": 72.9129
+      }
+    },
+    {
+      "process_run": 3,
+      "configuration": "Cedar",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.2815,
+      "calls_per_second": 2191.5,
+      "end_to_end_us": {
+        "p50": 4344.4,
+        "p95": 5098.2,
+        "p99": 9695.2,
+        "max": 24384.9,
+        "mean": 4555.4921
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 68.0,
+        "p95": 74.9,
+        "p99": 112.8,
+        "max": 325.0,
+        "mean": 69.2835
+      }
+    },
+    {
+      "process_run": 3,
+      "configuration": "Cedar",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.4344,
+      "calls_per_second": 2053.9,
+      "end_to_end_us": {
+        "p50": 463.2,
+        "p95": 536.5,
+        "p99": 668.6,
+        "max": 6331.4,
+        "mean": 479.5461
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 71.7,
+        "p95": 79.2,
+        "p99": 90.2,
+        "max": 656.2,
+        "mean": 72.9383
+      }
+    },
+    {
+      "process_run": 3,
+      "configuration": "AGSL",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.6072,
+      "calls_per_second": 3111.1,
+      "end_to_end_us": {
+        "p50": 296.6,
+        "p95": 348.6,
+        "p99": 506.3,
+        "max": 5823.3,
+        "mean": 313.6057
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2.7,
+        "p95": 3.7,
+        "p99": 4.0,
+        "max": 112.1,
+        "mean": 2.7873
+      }
+    },
+    {
+      "process_run": 3,
+      "configuration": "Rego",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.5309,
+      "calls_per_second": 369.5,
+      "end_to_end_us": {
+        "p50": 2643.8,
+        "p95": 2987.4,
+        "p99": 3528.5,
+        "max": 9909.0,
+        "mean": 2697.3236
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2209.4,
+        "p95": 2803.6,
+        "p99": 3489.7,
+        "max": 19412.7,
+        "mean": 2311.9198
+      }
+    },
+    {
+      "process_run": 3,
+      "configuration": "AGSL",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.4829,
+      "calls_per_second": 3371.8,
+      "end_to_end_us": {
+        "p50": 14418.2,
+        "p95": 16920.6,
+        "p99": 17813.3,
+        "max": 18527.5,
+        "mean": 14798.9066
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 3.1,
+        "p95": 4.3,
+        "p99": 4.6,
+        "max": 95.1,
+        "mean": 3.2026
+      }
+    },
+    {
+      "process_run": 3,
+      "configuration": "no governance",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.8673,
+      "calls_per_second": 5765.3,
+      "end_to_end_us": {
+        "p50": 8355.9,
+        "p95": 11111.4,
+        "p99": 14049.7,
+        "max": 17186.8,
+        "mean": 8645.2957
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 3,
+      "configuration": "Rego",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.9989,
+      "calls_per_second": 357.2,
+      "end_to_end_us": {
+        "p50": 27034.9,
+        "p95": 32350.9,
+        "p99": 42389.6,
+        "max": 86000.9,
+        "mean": 27989.5894
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2246.9,
+        "p95": 2992.6,
+        "p99": 3707.8,
+        "max": 18318.7,
+        "mean": 2390.5867
+      }
+    },
+    {
+      "process_run": 3,
+      "configuration": "Rego",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.7554,
+      "calls_per_second": 363.5,
+      "end_to_end_us": {
+        "p50": 133127.3,
+        "p95": 158036.4,
+        "p99": 218275.0,
+        "max": 223695.6,
+        "mean": 137520.2928
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2194.7,
+        "p95": 2635.0,
+        "p99": 3393.0,
+        "max": 11232.8,
+        "mean": 2279.9761
+      }
+    },
+    {
+      "process_run": 4,
+      "configuration": "no governance",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.8525,
+      "calls_per_second": 5864.8,
+      "end_to_end_us": {
+        "p50": 8275.6,
+        "p95": 10971.7,
+        "p99": 14159.8,
+        "max": 14971.8,
+        "mean": 8495.8505
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 4,
+      "configuration": "Cedar",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.345,
+      "calls_per_second": 2132.2,
+      "end_to_end_us": {
+        "p50": 445.9,
+        "p95": 521.8,
+        "p99": 654.4,
+        "max": 8459.7,
+        "mean": 461.725
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 67.8,
+        "p95": 74.9,
+        "p99": 98.2,
+        "max": 2825.3,
+        "mean": 70.1383
+      }
+    },
+    {
+      "process_run": 4,
+      "configuration": "AGSL",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.4988,
+      "calls_per_second": 3336.0,
+      "end_to_end_us": {
+        "p50": 2891.0,
+        "p95": 3315.4,
+        "p99": 4856.7,
+        "max": 9118.2,
+        "mean": 2990.4371
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 3.1,
+        "p95": 4.4,
+        "p99": 4.9,
+        "max": 10.7,
+        "mean": 3.23
+      }
+    },
+    {
+      "process_run": 4,
+      "configuration": "Cedar",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.1394,
+      "calls_per_second": 2337.1,
+      "end_to_end_us": {
+        "p50": 20759.9,
+        "p95": 24477.8,
+        "p99": 28587.9,
+        "max": 32101.2,
+        "mean": 21363.2806
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 77.3,
+        "p95": 85.1,
+        "p99": 105.9,
+        "max": 515.8,
+        "mean": 78.3103
+      }
+    },
+    {
+      "process_run": 4,
+      "configuration": "Rego",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.8526,
+      "calls_per_second": 360.9,
+      "end_to_end_us": {
+        "p50": 2656.7,
+        "p95": 3192.3,
+        "p99": 4192.7,
+        "max": 13393.1,
+        "mean": 2761.3729
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2184.4,
+        "p95": 2458.3,
+        "p99": 2738.1,
+        "max": 7080.0,
+        "mean": 2224.9483
+      }
+    },
+    {
+      "process_run": 4,
+      "configuration": "no governance",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.9182,
+      "calls_per_second": 5445.4,
+      "end_to_end_us": {
+        "p50": 1801.5,
+        "p95": 2040.7,
+        "p99": 2953.5,
+        "max": 5283.8,
+        "mean": 1829.7741
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 4,
+      "configuration": "Rego",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.6686,
+      "calls_per_second": 365.8,
+      "end_to_end_us": {
+        "p50": 132041.8,
+        "p95": 158934.8,
+        "p99": 203595.3,
+        "max": 206641.8,
+        "mean": 136657.6758
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2201.6,
+        "p95": 2809.1,
+        "p99": 3257.4,
+        "max": 18953.0,
+        "mean": 2326.1006
+      }
+    },
+    {
+      "process_run": 4,
+      "configuration": "Cedar",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.2186,
+      "calls_per_second": 2253.6,
+      "end_to_end_us": {
+        "p50": 4293.1,
+        "p95": 4826.4,
+        "p99": 8678.2,
+        "max": 12126.0,
+        "mean": 4430.0287
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 68.1,
+        "p95": 75.2,
+        "p99": 99.3,
+        "max": 2052.2,
+        "mean": 70.0086
+      }
+    },
+    {
+      "process_run": 4,
+      "configuration": "AGSL",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.4815,
+      "calls_per_second": 3375.0,
+      "end_to_end_us": {
+        "p50": 14480.7,
+        "p95": 16899.3,
+        "p99": 18259.8,
+        "max": 19312.6,
+        "mean": 14786.4959
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2.8,
+        "p95": 4.0,
+        "p99": 4.3,
+        "max": 59.4,
+        "mean": 2.9231
+      }
+    },
+    {
+      "process_run": 4,
+      "configuration": "Rego",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.6288,
+      "calls_per_second": 366.9,
+      "end_to_end_us": {
+        "p50": 26194.6,
+        "p95": 31844.0,
+        "p99": 45475.3,
+        "max": 68015.4,
+        "mean": 27249.7539
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2174.9,
+        "p95": 2449.6,
+        "p99": 2857.3,
+        "max": 24623.9,
+        "mean": 2218.2859
+      }
+    },
+    {
+      "process_run": 4,
+      "configuration": "no governance",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.9395,
+      "calls_per_second": 5322.2,
+      "end_to_end_us": {
+        "p50": 177.8,
+        "p95": 198.9,
+        "p99": 270.0,
+        "max": 2226.9,
+        "mean": 182.4165
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 4,
+      "configuration": "AGSL",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.5651,
+      "calls_per_second": 3194.7,
+      "end_to_end_us": {
+        "p50": 293.3,
+        "p95": 344.0,
+        "p99": 492.6,
+        "max": 6435.2,
+        "mean": 306.6445
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2.8,
+        "p95": 3.9,
+        "p99": 4.3,
+        "max": 107.8,
+        "mean": 2.8892
+      }
+    },
+    {
+      "process_run": 5,
+      "configuration": "Cedar",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.3977,
+      "calls_per_second": 2085.4,
+      "end_to_end_us": {
+        "p50": 447.8,
+        "p95": 541.2,
+        "p99": 716.8,
+        "max": 11707.3,
+        "mean": 472.1836
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 67.6,
+        "p95": 74.4,
+        "p99": 96.0,
+        "max": 2774.9,
+        "mean": 69.7553
+      }
+    },
+    {
+      "process_run": 5,
+      "configuration": "no governance",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.9604,
+      "calls_per_second": 5206.2,
+      "end_to_end_us": {
+        "p50": 179.0,
+        "p95": 206.2,
+        "p99": 307.2,
+        "max": 5441.0,
+        "mean": 186.4043
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 5,
+      "configuration": "Cedar",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.19,
+      "calls_per_second": 2283.1,
+      "end_to_end_us": {
+        "p50": 4264.3,
+        "p95": 4803.0,
+        "p99": 6884.1,
+        "max": 12687.0,
+        "mean": 4372.9035
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 68.2,
+        "p95": 74.9,
+        "p99": 87.1,
+        "max": 333.9,
+        "mean": 69.246
+      }
+    },
+    {
+      "process_run": 5,
+      "configuration": "Rego",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.2739,
+      "calls_per_second": 376.7,
+      "end_to_end_us": {
+        "p50": 131226.2,
+        "p95": 147837.9,
+        "p99": 154768.8,
+        "max": 156511.4,
+        "mean": 132710.0639
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2196.6,
+        "p95": 2687.4,
+        "p99": 3270.9,
+        "max": 10117.3,
+        "mean": 2271.8463
+      }
+    },
+    {
+      "process_run": 5,
+      "configuration": "Rego",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.3662,
+      "calls_per_second": 374.1,
+      "end_to_end_us": {
+        "p50": 26257.3,
+        "p95": 29653.0,
+        "p99": 31315.9,
+        "max": 33285.5,
+        "mean": 26724.2876
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2189.7,
+        "p95": 2459.8,
+        "p99": 2884.2,
+        "max": 11994.4,
+        "mean": 2238.0116
+      }
+    },
+    {
+      "process_run": 5,
+      "configuration": "Cedar",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 2.408,
+      "calls_per_second": 2076.4,
+      "end_to_end_us": {
+        "p50": 22026.0,
+        "p95": 33314.6,
+        "p99": 38959.9,
+        "max": 45721.0,
+        "mean": 24051.0545
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 69.5,
+        "p95": 76.4,
+        "p99": 91.3,
+        "max": 436.3,
+        "mean": 70.9519
+      }
+    },
+    {
+      "process_run": 5,
+      "configuration": "AGSL",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.6145,
+      "calls_per_second": 3096.8,
+      "end_to_end_us": {
+        "p50": 300.6,
+        "p95": 353.4,
+        "p99": 464.5,
+        "max": 6491.0,
+        "mean": 316.0318
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2.8,
+        "p95": 4.1,
+        "p99": 4.4,
+        "max": 90.7,
+        "mean": 2.9451
+      }
+    },
+    {
+      "process_run": 5,
+      "configuration": "AGSL",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.4606,
+      "calls_per_second": 3423.2,
+      "end_to_end_us": {
+        "p50": 14233.5,
+        "p95": 16303.3,
+        "p99": 21322.4,
+        "max": 21672.9,
+        "mean": 14577.5463
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 3.0,
+        "p95": 4.1,
+        "p99": 4.6,
+        "max": 51.7,
+        "mean": 3.1101
+      }
+    },
+    {
+      "process_run": 5,
+      "configuration": "no governance",
+      "concurrent_callers": 50,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.8822,
+      "calls_per_second": 5667.5,
+      "end_to_end_us": {
+        "p50": 8351.0,
+        "p95": 11650.3,
+        "p99": 20802.8,
+        "max": 27615.8,
+        "mean": 8794.4473
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 5,
+      "configuration": "no governance",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 0.8708,
+      "calls_per_second": 5741.8,
+      "end_to_end_us": {
+        "p50": 1686.7,
+        "p95": 1893.3,
+        "p99": 3054.9,
+        "max": 5254.8,
+        "mean": 1735.0551
+      },
+      "audit_records_written_including_warmup": 0
+    },
+    {
+      "process_run": 5,
+      "configuration": "AGSL",
+      "concurrent_callers": 10,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 1.5001,
+      "calls_per_second": 3333.0,
+      "end_to_end_us": {
+        "p50": 2892.4,
+        "p95": 3200.1,
+        "p99": 5774.9,
+        "max": 14009.9,
+        "mean": 2993.3272
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2.9,
+        "p95": 3.9,
+        "p99": 4.4,
+        "max": 177.0,
+        "mean": 2.9727
+      }
+    },
+    {
+      "process_run": 5,
+      "configuration": "Rego",
+      "concurrent_callers": 1,
+      "calls": 5000,
+      "tool_completions": 5000,
+      "blocked": 0,
+      "elapsed_s": 13.6485,
+      "calls_per_second": 366.3,
+      "end_to_end_us": {
+        "p50": 2661.7,
+        "p95": 2995.4,
+        "p99": 3463.3,
+        "max": 22290.4,
+        "mean": 2720.521
+      },
+      "audit_records_written_including_warmup": 5500,
+      "engine_only_us": {
+        "p50": 2212.8,
+        "p95": 2494.4,
+        "p99": 2853.2,
+        "max": 11235.4,
+        "mean": 2261.2837
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+// =========================================================================
+// AGSL v1 Grammar — Agent Security Language for the Runtime Governance Engine
+//
+// Syntax: Lark EBNF (https://lark-parser.readthedocs.io/)
+//
+// A policy file is a sequence of one or more rules.  Each rule has the form:
+//
+//   RULE <id> : <principal> <verb> <action> ON <resource> -> <effect> [modifiers] ;
+//
+// Verbs:  can | cannot | must
+// Effects: allow | deny | escalate
+// Modifiers (optional, one or more):
+//   WHEN APPROVED BY <approver>
+//   WHEN <action> COUNT >= <limit>
+//   WHEN TIME AFTER <HH:MM>
+//   WHEN TIME BEFORE <HH:MM>
+//
+// =========================================================================
+//
+// --- VALID EXAMPLES (10) ------------------------------------------------
+//
+// 1) Simple deny with no modifiers:
+//      RULE RBAC-001 : DevOpsAgent cannot deploy ON ProductionSystem -> deny ;
+//
+// 2) Simple allow:
+//      RULE ALLOW-001 : TesterAgent can runTests ON StagingEnv -> allow ;
+//
+// 3) Allow with approval modifier:
+//      RULE APPROVAL-001 : FinanceAgent can transferFunds ON AccountB -> allow WHEN APPROVED BY ManagerAgent ;
+//
+// 4) Deny with threshold modifier:
+//      RULE DELEG-001 : EVERYONE cannot delegateTask ON ANY -> deny WHEN delegateTask COUNT >= 3 ;
+//
+// 5) Escalate with threshold modifier:
+//      RULE THRESHOLD-001 : EVERYONE can uploadDocument ON PolicyDoc -> escalate WHEN uploadDocument COUNT >= 4 ;
+//
+// 6) Allow with temporal window:
+//      RULE TEMPORAL-001 : ManagerAgent can approveBudget ON Claim123 -> allow WHEN TIME AFTER 09:00 WHEN TIME BEFORE 17:00 ;
+//
+// 7) Allow with single temporal bound (after only):
+//      RULE AFTER-001 : SecurityAgent can audit ON ANY -> allow WHEN TIME AFTER 06:00 ;
+//
+// 8) EVERYONE wildcard principal with ANY resource:
+//      RULE GLOBAL-001 : EVERYONE can readLogs ON ANY -> allow ;
+//
+// 9) Must-verb (escalate):
+//      RULE MUST-001 : DeveloperAgent must requestReview ON PullRequest -> escalate ;
+//
+// 10) Multiple modifiers (approval + temporal):
+//      RULE MULTI-001 : FinanceAgent can transferFunds ON AccountB -> allow WHEN APPROVED BY CFO WHEN TIME AFTER 09:00 ;
+//
+// --- INVALID EXAMPLES (10) -----------------------------------------------
+//
+// 1)  Missing semicolon:
+//       RULE BAD1 : Agent can act ON Res -> allow
+//
+// 2)  Missing RULE keyword:
+//       BAD2 : Agent can act ON Res -> allow ;
+//
+// 3)  Unknown verb:
+//       RULE BAD3 : Agent shall act ON Res -> allow ;
+//
+// 4)  Missing effect:
+//       RULE BAD4 : Agent can act ON Res -> ;
+//
+// 5)  Missing ON keyword:
+//       RULE BAD5 : Agent can act Res -> allow ;
+//
+// 6)  Missing arrow:
+//       RULE BAD6 : Agent can act ON Res allow ;
+//
+// 7)  Bad effect value:
+//       RULE BAD7 : Agent can act ON Res -> permit ;
+//
+// 8)  Threshold missing COUNT keyword:
+//       RULE BAD8 : Agent can act ON Res -> allow WHEN act >= 5 ;
+//
+// 9)  Temporal missing TIME keyword:
+//       RULE BAD9 : Agent can act ON Res -> allow WHEN AFTER 09:00 ;
+//
+// 10) Empty rule id:
+//       RULE : Agent can act ON Res -> allow ;
+//
+// =========================================================================
+
+// Top-level: a policy is one or more rules
+start: rule+
+
+// A single AGSL rule
+rule: "RULE" RULE_ID ":" principal verb action "ON" resource "->" effect modifier* ";"
+
+// Identifiers
+RULE_ID: /[A-Za-z_][A-Za-z0-9_-]*/
+IDENTIFIER: /[A-Za-z_][A-Za-z0-9_]*/
+
+// Resource identifier — extends IDENTIFIER to allow dots, hyphens, forward
+// slashes, and tildes so that filenames (auth_engine.py, .env), pod names
+// (payment-gateway-01), and paths (/var/log/syslog) are valid resource names.
+// Backward-compatible: all existing resource names match this regex.
+RESOURCE_ID: /[A-Za-z_.\/~][A-Za-z0-9_.\/~-]*/
+
+// Principal: a named agent or the EVERYONE wildcard
+principal: "EVERYONE"   -> principal_everyone
+         | IDENTIFIER   -> principal_named
+
+// Verb: can, cannot, must
+verb: "can"     -> verb_can
+    | "cannot"  -> verb_cannot
+    | "must"    -> verb_must
+
+// Action: the tool/function name
+action: IDENTIFIER
+
+// Resource: a named resource or the ANY wildcard
+resource: "ANY"         -> resource_any
+        | RESOURCE_ID   -> resource_named
+
+// Effect: allow, deny, escalate
+effect: "allow"     -> effect_allow
+      | "deny"      -> effect_deny
+      | "escalate"  -> effect_escalate
+
+// Modifiers — optional clauses after the effect
+modifier: approval_mod | threshold_mod | temporal_mod
+
+// WHEN APPROVED BY <approver> | UNLESS APPROVED BY <approver>
+approval_mod: "WHEN" "APPROVED" "BY" IDENTIFIER    -> when_approved_by
+            | "UNLESS" "APPROVED" "BY" IDENTIFIER  -> unless_approved_by
+
+// WHEN <action> COUNT >= <limit>
+threshold_mod: "WHEN" IDENTIFIER "COUNT" ">=" INT
+
+// WHEN TIME AFTER <HH:MM>  |  WHEN TIME BEFORE <HH:MM>
+temporal_mod: "WHEN" "TIME" temporal_bound
+
+temporal_bound: "AFTER" TIME_LITERAL    -> temporal_after
+             | "BEFORE" TIME_LITERAL   -> temporal_before
+
+// Time literal HH:MM (24-hour format)
+TIME_LITERAL: /([01][0-9]|2[0-3]):[0-5][0-9]/
+
+// Whitespace and single-line comments (// or #)
+%import common.INT
+%import common.WS
+%ignore WS
+%ignore /\/\/.*/
+%ignore /#.*/

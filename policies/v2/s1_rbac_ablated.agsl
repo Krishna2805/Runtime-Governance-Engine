@@ -1,0 +1,2 @@
+// Scenario 1: Ablated (RBAC-S1-001 removed)
+RULE RBAC-S1-002 : BillingAgent cannot blacklistCustomer ON ANY -> deny ;
