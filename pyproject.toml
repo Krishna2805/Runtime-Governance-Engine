@@ -8,7 +8,7 @@ license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Krishna Karanth G" }, { name = "K S Archish" }, { name = "Athish Suhas M" }]
 
-# Exact versions used for the paper. requirements-lock.txt pins every indirect dependency too.
+# Exact versions used for the published results. requirements-lock.txt pins every indirect dependency too.
 dependencies = [
     "autogen-core==0.7.5",
     "lark==1.2.2",

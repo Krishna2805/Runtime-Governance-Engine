@@ -1,4 +1,4 @@
-# Exact versions used for the paper (CPython 3.10.20, Windows 11). Install with:
+# Exact versions used for the published results (CPython 3.10.20, Windows 11). Install with:
 #   python -m pip install -r requirements-lock.txt
 #   python -m pip install -e . --no-deps
 annotated-types==0.8.0
